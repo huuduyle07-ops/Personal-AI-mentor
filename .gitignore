@@ -21,3 +21,8 @@ data/
 .pytest_cache/
 .ipynb_checkpoints/
 experiments/router/artifacts/
+experiments/forgetting_curve/artifacts/
+
+# Local secrets and OS files
+.streamlit/secrets.toml
+.DS_Store
