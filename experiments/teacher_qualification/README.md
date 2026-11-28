@@ -4,7 +4,7 @@ Phase 2A tests whether the installed Qwen candidates can annotate multilingual a
 
 ## Reproduce
 
-Run from the repository root using the existing Python environment. Keep the sibling [PM SFT contract](../pm_sft/contract.py) in the checkout. The live run needs `ollama.exe`, the two installed model tags, and access to loopback and Windows performance counters. `nvidia-smi` provides device VRAM samples when available. The offline evaluator and tests need no running model. Choose a fresh local artifact directory for every run.
+Run from the repository root using the existing Python environment. Keep the sibling [PM SFT contract](../pm_sft/contract.ipynb) in the checkout. The live run needs `ollama.exe`, the two installed model tags, and access to loopback and Windows performance counters. `nvidia-smi` provides device VRAM samples when available. The offline evaluator and tests need no running model. Choose a fresh local artifact directory for every run.
 
 ```powershell
 $teacherPython = '.venv/Scripts/python.exe'

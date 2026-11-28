@@ -26,6 +26,8 @@ uv --cache-dir .uv-cache sync --locked
 uv --cache-dir .uv-cache run python bot.py
 ```
 
+Use the root `.venv` for the [experiment notebooks](experiments/README.md). The setup guide lists the optional notebook kernel, CPU benchmark, and Windows CUDA dependencies.
+
 ## Configuration
 
 | Variable | Required | Default / meaning |

@@ -4,33 +4,33 @@ An isolated, noncommercial SLAM pilot predicting **strict correctness of the nex
 
 ## Reproduce from the repository root
 
-Windows, Python 3.11, uv; PyTorch uses the explicit CPU wheel index. This package has its own dependency lock and environment; the application dependencies are untouched.
+Open the notebooks with the root `.venv` interpreter. [Shared environment setup](../README.md)
 
 ```powershell
-uv --cache-dir .uv-cache sync --project experiments/knowledge_tracing --locked --python 3.11
-uv run --project experiments/knowledge_tracing --locked python -m pytest experiments/knowledge_tracing/tests -q
-uv run --project experiments/knowledge_tracing --locked python -m experiments.knowledge_tracing.data_adapter
-uv run --project experiments/knowledge_tracing --locked python -m experiments.knowledge_tracing.train
-uv run --project experiments/knowledge_tracing --locked python -m experiments.knowledge_tracing.evaluate
+uv --cache-dir .uv-cache sync --locked --extra notebooks --extra experiments --extra cpu
+uv run --locked --extra experiments --extra cpu python -m pytest experiments/knowledge_tracing/tests -q
+uv run --locked --extra experiments --extra cpu python -m experiments.knowledge_tracing.data_adapter
+uv run --locked --extra experiments --extra cpu python -m experiments.knowledge_tracing.train
+uv run --locked --extra experiments --extra cpu python -m experiments.knowledge_tracing.evaluate
 ```
 
 Or run all three stages with `python -m experiments.knowledge_tracing.benchmark`. Preparation, selection and test opening are sealed against accidental overwrite. For a new experiment, copy `configs/pilot.json`, freeze its changes, and use a fresh output directory:
 
 ```powershell
-uv run --project experiments/knowledge_tracing --locked python -m experiments.knowledge_tracing.benchmark --config experiments/knowledge_tracing/configs/pilot.json --output experiments/knowledge_tracing/artifacts/repeat --offline
+uv run --locked --extra experiments --extra cpu python -m experiments.knowledge_tracing.benchmark --config experiments/knowledge_tracing/configs/pilot.json --output experiments/knowledge_tracing/artifacts/repeat --offline
 ```
 
-This last command needs both dependencies and range caches already populated. Add uv's `--offline` before `python` as well to prohibit dependency resolution over the network. If rebuilding an environment from the workspace dependency cache, use `uv --cache-dir .uv-cache sync --project experiments/knowledge_tracing --locked --offline --python 3.11`. `data_adapter --offline` never opens a network connection. The first fetch requires access to Hugging Face. A server that ignores HTTP Range causes an explicit error, never an automatic full-file download.
+This last command needs both dependencies and range caches already populated. Add uv's `--offline` before `python` as well to prohibit dependency resolution over the network. If rebuilding an environment from the workspace dependency cache, use `uv --cache-dir .uv-cache sync --locked --offline --extra experiments --extra cpu`. `data_adapter --offline` never opens a network connection. The first fetch requires access to Hugging Face. A server that ignores HTTP Range causes an explicit error, never an automatic full-file download.
 
 `data_adapter --learners 100` configures the learner sample. Training accepts `--batch-size 128`, `--epochs 8`, and `--sequence-length 32` for smaller resource budgets. The JSON config controls all three sequence lengths, sample/split seed, early stopping and CPU threads. Keep preparation and training configs consistent. The supplied run uses all 100 learners and all their available interactions, without capping attempts per learner.
 
 After a completed evaluation, reproduce metrics without changing choices:
 
 ```powershell
-uv run --project experiments/knowledge_tracing --locked --offline python -m experiments.knowledge_tracing.evaluate --replay --output experiments/knowledge_tracing/artifacts/pilot/evaluation_replay
+uv run --locked --offline --extra experiments --extra cpu python -m experiments.knowledge_tracing.evaluate --replay --output experiments/knowledge_tracing/artifacts/pilot/evaluation_replay
 ```
 
-Replay validates data manifest, source and every model artifact hash. A changed model/source requires a fresh run; the original test set is then exploratory and cannot be presented as newly unseen. Sealing is a local procedural safeguard, not cryptographic access control. Aggregate split statistics are produced during data audit; training opens only train/validation records.
+Replay validates the data manifest and every source and model artifact hash. For selections sealed before the notebook migration, use the original checkout. A changed model/source requires a fresh run; the original test set is then exploratory and cannot be presented as newly unseen. Sealing is a local procedural safeguard, not cryptographic access control. Aggregate split statistics are produced during data audit; training opens only train/validation records.
 
 ## Objective and observation boundary
 
@@ -91,9 +91,7 @@ Every architecture implements `predict(history, next_exercise_context) -> probab
 ## Tests
 
 ```powershell
-uv run --locked --extra research python -m pytest tests experiments/router/test_audit.py -q
-uv run --project experiments/decision_model --locked python -m pytest experiments/decision_model/test_benchmark.py -q
-uv run --project experiments/knowledge_tracing --locked python -m pytest experiments/knowledge_tracing/tests -q
+uv run --locked --extra experiments --extra cpu python -m pytest tests experiments/router experiments/decision_model experiments/knowledge_tracing/tests -q
 ```
 
 The research tests use synthetic fixtures only. Neither real learner records nor model weights belong in Git.

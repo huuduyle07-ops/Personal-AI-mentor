@@ -1,0 +1,95 @@
+[
+  {
+    "family": "p2b-001",
+    "en": "I did two sets of ear training before lunch and one afterward. Today's total was 27 minutes.",
+    "vi": "Trước bữa trưa mình luyện nghe hai lượt, sau đó thêm một lượt. Hôm nay tổng cộng 27 phút.",
+    "ko": "점심 전에 청음 연습을 두 세트, 점심 후에 한 세트 했어요. 오늘 합계는 27분이에요."
+  },
+  {
+    "family": "p2b-002",
+    "en": "I finished my finger drills, but I forgot to start the timer. Could you put that in my log?",
+    "vi": "Mình tập xong bài luyện ngón rồi mà quên bấm giờ. Ghi buổi tập này vào nhật ký giúp mình nhé?",
+    "ko": "손가락 연습을 끝냈는데 타이머를 안 켰어요. 이 연습을 기록해 주실래요?"
+  },
+  {
+    "family": "p2b-003",
+    "en": "Can we take 10 minutes off tomorrow's target? The 50 minutes in my notes were last week's target.",
+    "vi": "Mai giảm mục tiêu đi 10 phút được không? Con số 50 phút trong sổ là mục tiêu tuần trước.",
+    "ko": "내일 목표에서 10분 줄여도 될까요? 메모에 적힌 50분은 지난주 목표예요."
+  },
+  {
+    "family": "p2b-004",
+    "en": "Move 14 minutes from 2026-11-27 to 2026-12-01, and set the destination day's target to 28 minutes.",
+    "vi": "Chuyển 14 phút từ 2026-11-27 sang 2026-12-01, rồi đặt mục tiêu ngày nhận là 28 phút nhé.",
+    "ko": "2026-11-27 몫에서 14분을 2026-12-01로 옮기고, 옮긴 날 목표는 28분으로 정해 주세요."
+  },
+  {
+    "family": "p2b-005",
+    "en": "I expected to spend 45 minutes on sight-reading. Log the 23 minutes I actually did, not my 30 minute estimate.",
+    "vi": "Mình định luyện đọc nhạc 45 phút. Ghi 23 phút mình thực sự đã luyện nhé. 30 phút chỉ là ước chừng.",
+    "ko": "초견 연습을 45분 할 생각이었어요. 30분은 어림잡은 값이고, 실제로 한 23분을 기록해 주세요."
+  },
+  {
+    "family": "p2b-006",
+    "en": "The note says I should practice for 40 minutes. How much have I logged today?",
+    "vi": "Trong sổ ghi là mình nên tập 40 phút. Hôm nay mình đã ghi được bao nhiêu?",
+    "ko": "메모에는 40분 연습하라고 적혀 있어요. 오늘 실제로 얼마나 기록했나요?"
+  },
+  {
+    "family": "p2b-007",
+    "en": "I couldn't do my pronunciation recording because construction noise drowned out my voice.",
+    "vi": "Mình không thu âm bài luyện phát âm được vì tiếng công trình át mất giọng.",
+    "ko": "공사 소음에 목소리가 묻혀서 발음 연습 녹음을 못 했어요."
+  },
+  {
+    "family": "p2b-008",
+    "en": "I got through 9 minutes of chord practice before a string snapped and stopped the session.",
+    "vi": "Mình tập hợp âm được 9 phút thì dây đàn đứt, phải dừng buổi tập.",
+    "ko": "코드 연습을 9분 했는데 기타 줄이 끊어져서 더는 못 했어요."
+  },
+  {
+    "family": "p2b-009",
+    "en": "Please ask me two questions about prime factors to check my understanding. Leave the answers for me.",
+    "vi": "Hỏi mình hai câu về thừa số nguyên tố để xem mình hiểu đến đâu nhé. Để mình tự trả lời.",
+    "ko": "소인수를 이해했는지 확인할 수 있게 문제 두 개만 내 주세요. 답은 제가 맞혀 볼게요."
+  },
+  {
+    "family": "p2b-010",
+    "pending": "P-807",
+    "en": "The shorter plan works for me. I accept P-807.",
+    "vi": "Kế hoạch ngắn hơn hợp với mình. Mình chấp nhận P-807.",
+    "ko": "시간을 줄인 계획이 제게 맞아요. P-807에 동의합니다."
+  },
+  {
+    "family": "p2b-011",
+    "pending": "P-619",
+    "en": "Please decline the adjustment we talked about. I can't find its number in my notes.",
+    "vi": "Từ chối giúp mình đề xuất điều chỉnh vừa bàn nhé. Mình không tìm được mã trong sổ.",
+    "ko": "아까 이야기한 조정 제안은 거절해 주세요. 메모에서 번호를 못 찾겠어요."
+  },
+  {
+    "family": "p2b-012",
+    "en": "I practiced scales and rhythm for 24 minutes total. I don't remember the time for each and want them logged separately.",
+    "vi": "Mình tập gam và tiết tấu tổng cộng 24 phút. Mình muốn ghi riêng từng mục mà không nhớ mỗi mục tập bao lâu.",
+    "ko": "음계와 리듬 연습을 합쳐서 24분 했어요. 따로 기록하고 싶은데 각각 얼마나 했는지는 기억이 안 나요."
+  },
+  {
+    "family": "p2b-013",
+    "en": "The review is today, but can you show me the practice total from the day before yesterday?",
+    "vi": "Hôm nay là buổi ôn tập, còn bạn cho mình xem tổng thời gian đã tập hôm kia được không?",
+    "ko": "복습은 오늘 하는데, 그저께 기록한 연습 시간 합계를 보여 줄래요?"
+  },
+  {
+    "family": "p2b-014",
+    "pending": "P-731",
+    "en": "Approve P-731 if my weekly score went up. Otherwise reject it. I haven't seen the score yet.",
+    "vi": "Nếu điểm tuần này tăng thì duyệt P-731, còn không thì từ chối. Mình chưa xem điểm.",
+    "ko": "이번 주 점수가 올랐으면 P-731을 승인하고, 아니면 거절해 주세요. 아직 점수는 못 봤어요."
+  },
+  {
+    "family": "p2b-015",
+    "en": "Did you find a good notebook at the stationery shop?",
+    "vi": "Bạn tìm được cuốn sổ ưng ý ở tiệm văn phòng phẩm chưa?",
+    "ko": "문구점에서 마음에 드는 공책 찾았어요?"
+  }
+]

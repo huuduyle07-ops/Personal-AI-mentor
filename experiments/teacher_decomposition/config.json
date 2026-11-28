@@ -1,0 +1,9 @@
+{
+  "model": "qwen3.5:4b",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "variant_order": ["A", "B", "C"],
+  "phase2a_config_sha256": "6c74f90eb5be851051c2d5da148e772b9c05fca1e8f4d2c4c1e010ab930412ab",
+  "phase2a_prompt_schema_sha256": "426fb2a131e34267cbb29b5342391712aabba07dd1f821a2f089945121b85ed3",
+  "warmup_timeout_s": 240,
+  "dev_families": ["10-progress-versus-recovery-target", "12-duration-correction", "13-which-art-goal", "14-obstacle-and-unsized-recovery", "15-unsupported-outbound-message", "16-target-with-two-dates", "18-rejected-other-id"]
+}

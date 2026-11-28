@@ -1,0 +1,125 @@
+{
+  "archive_sha256": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8",
+  "families": [
+    {
+      "family": "p2b-016",
+      "ko": {
+        "id": "43",
+        "locale": "ko-KR",
+        "partition": "train",
+        "intent": "general_quirky",
+        "utt": "나 안피곤해 사실 정말 행복해"
+      },
+      "en": {
+        "id": "43",
+        "locale": "en-US",
+        "partition": "train",
+        "intent": "general_quirky",
+        "utt": "i am not tired i am actually happy"
+      },
+      "vi": {
+        "id": "43",
+        "locale": "vi-VN",
+        "partition": "train",
+        "intent": "general_quirky",
+        "utt": "tôi không mệt tôi thật sự rất vui"
+      }
+    },
+    {
+      "family": "p2b-017",
+      "ko": {
+        "id": "94",
+        "locale": "ko-KR",
+        "partition": "train",
+        "intent": "alarm_set",
+        "utt": "지금부터 사십 분 후 알람 맞춰줘"
+      },
+      "en": {
+        "id": "94",
+        "locale": "en-US",
+        "partition": "train",
+        "intent": "alarm_set",
+        "utt": "set an alarm forty minutes from now"
+      },
+      "vi": {
+        "id": "94",
+        "locale": "vi-VN",
+        "partition": "train",
+        "intent": "alarm_set",
+        "utt": "cài báo thức sau bốn mươi phút kể từ bây giờ"
+      }
+    },
+    {
+      "family": "p2b-018",
+      "ko": {
+        "id": "203",
+        "locale": "ko-KR",
+        "partition": "train",
+        "intent": "alarm_query",
+        "utt": "내가 설정한 알람들 보여줘"
+      },
+      "en": {
+        "id": "203",
+        "locale": "en-US",
+        "partition": "train",
+        "intent": "alarm_query",
+        "utt": "show me the alarms i set"
+      },
+      "vi": {
+        "id": "203",
+        "locale": "vi-VN",
+        "partition": "train",
+        "intent": "alarm_query",
+        "utt": "mở cho tôi những báo thức tôi đặt"
+      }
+    },
+    {
+      "family": "p2b-019",
+      "ko": {
+        "id": "6470",
+        "locale": "ko-KR",
+        "partition": "train",
+        "intent": "calendar_query",
+        "utt": "내 일정 오늘 어떻게 돼"
+      },
+      "en": {
+        "id": "6470",
+        "locale": "en-US",
+        "partition": "train",
+        "intent": "calendar_query",
+        "utt": "how is my schedule for the day"
+      },
+      "vi": {
+        "id": "6470",
+        "locale": "vi-VN",
+        "partition": "train",
+        "intent": "calendar_query",
+        "utt": "lịch trình trong ngày của tôi thế nào"
+      }
+    },
+    {
+      "family": "p2b-020",
+      "ko": {
+        "id": "6756",
+        "locale": "ko-KR",
+        "partition": "train",
+        "intent": "calendar_set",
+        "utt": "다음 주 책 읽기 리마인드해 줘"
+      },
+      "en": {
+        "id": "6756",
+        "locale": "en-US",
+        "partition": "train",
+        "intent": "calendar_set",
+        "utt": "remind me to read book next week"
+      },
+      "vi": {
+        "id": "6756",
+        "locale": "vi-VN",
+        "partition": "train",
+        "intent": "calendar_set",
+        "utt": "nhắc tôi đọc sách tuần sau"
+      }
+    }
+  ]
+}

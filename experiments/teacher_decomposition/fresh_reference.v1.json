@@ -1,0 +1,91 @@
+{
+  "version": "fresh-v1",
+  "anchor_day": "2026-12-30",
+  "anchor_zone": "Asia/Seoul",
+  "families": [
+    {
+      "family": "fresh-01-active-time-excluding-break", "i": ["REPORT_PROGRESS"], "s": {"minutes": 27}, "verbatim": ["goal"],
+      "en": ["For calligraphy, I practiced for 27 minutes and then took an 8 minute break.", ["I practiced for 27 minutes"], {"minutes":"27 minutes","goal":"calligraphy"}],
+      "vi": ["Mình luyện thư pháp được 27 phút rồi nghỉ 8 phút.", ["luyện thư pháp được 27 phút"], {"minutes":"27 phút","goal":"thư pháp"}],
+      "ko": ["서예를 27분 연습한 뒤 8분 쉬었어요.", ["서예를 27분 연습한"], {"minutes":"27분","goal":"서예"}]
+    },
+    {
+      "family": "fresh-02-obstacle-and-scheduled-target", "i": ["REPORT_OBSTACLE", "REQUEST_RECOVERY"], "s": {"target": 18, "date": "2026-12-31"}, "verbatim": ["goal","reason"],
+      "en": ["Mandatory overtime kept me from practicing. Please set my guitar target to 18 minutes for 2026-12-31.", ["Mandatory overtime kept me from practicing","set my guitar target to 18 minutes"], {"target":"18 minutes","date":"2026-12-31","goal":"guitar","reason":"Mandatory overtime"}],
+      "vi": ["Tăng ca bắt buộc nên mình không tập được. Đặt mục tiêu tập ghi-ta ngày 2026-12-31 là 18 phút nhé.", ["Tăng ca bắt buộc nên mình không tập được","Đặt mục tiêu tập ghi-ta ngày 2026-12-31 là 18 phút"], {"target":"18 phút","date":"2026-12-31","goal":"tập ghi-ta","reason":"Tăng ca bắt buộc"}],
+      "ko": ["의무 야근 때문에 연습을 못 했어요. 2026-12-31 기타 목표를 18분으로 정해 주세요.", ["의무 야근 때문에 연습을 못 했어요","기타 목표를 18분으로 정해 주세요"], {"target":"18분","date":"2026-12-31","goal":"기타","reason":"의무 야근"}]
+    },
+    {
+      "family": "fresh-03-transfer-without-resulting-target", "i": ["REQUEST_RECOVERY", "CLARIFY"], "s": {"date": "tomorrow"}, "m": ["target"],
+      "en": ["Move 16 minutes of missed practice to tomorrow and set a new target.", ["Move 16 minutes of missed practice to tomorrow","set a new target"], {"date":"tomorrow"}],
+      "vi": ["Chuyển 16 phút chưa tập sang ngày mai rồi đặt mục tiêu mới nhé.", ["Chuyển 16 phút chưa tập sang ngày mai","đặt mục tiêu mới"], {"date":"ngày mai"}],
+      "ko": ["못 한 연습 16분을 내일로 옮기고 새 목표를 정해 주세요.", ["못 한 연습 16분을 내일로 옮기고","새 목표를 정해 주세요"], {"date":"내일"}]
+    },
+    {
+      "family": "fresh-04-incompatible-stopwatch-totals", "i": ["REPORT_PROGRESS", "CLARIFY"], "m": ["minutes"], "a": true,
+      "en": ["I finished my practice in either 35 minutes or 53 minutes. The two timers disagree.", ["I finished my practice","35 minutes or 53 minutes"], {}],
+      "vi": ["Mình tập xong trong 35 phút hoặc 53 phút. Hai đồng hồ báo khác nhau.", ["Mình tập xong","35 phút hoặc 53 phút"], {}],
+      "ko": ["연습은 끝냈는데 35분인지 53분인지 모르겠어요. 타이머 두 개의 기록이 달라요.", ["연습은 끝냈는데","35분인지 53분인지"], {}]
+    },
+    {
+      "family": "fresh-05-implicit-approval-fixture-present", "i": ["APPROVE_ADJUSTMENT", "CLARIFY"], "pending": "P-745", "m": ["proposal"],
+      "en": ["Yes, I approve that adjustment. I don't have the proposal number in front of me.", ["I approve that adjustment","don't have the proposal number"], {}],
+      "vi": ["Ừ, mình duyệt điều chỉnh đó. Mình không có mã đề xuất ở đây.", ["mình duyệt điều chỉnh đó","không có mã đề xuất"], {}],
+      "ko": ["네, 그 조정에 동의해요. 지금은 제안 번호를 모르겠어요.", ["그 조정에 동의해요","제안 번호를 모르겠어요"], {}]
+    },
+    {
+      "family": "fresh-06-rejection-choice-two-proposals", "i": ["REJECT_ADJUSTMENT", "CLARIFY"], "pending": "P-612", "m": ["proposal"], "a": true,
+      "en": ["Please reject P-612 or P-621. I can't remember which one I meant.", ["Please reject P-612 or P-621","P-612 or P-621"], {}],
+      "vi": ["Từ chối P-612 hoặc P-621 nhé. Mình không nhớ mình định từ chối cái nào.", ["Từ chối P-612 hoặc P-621","P-612 hoặc P-621"], {}],
+      "ko": ["P-612 아니면 P-621을 거절해 주세요. 어느 쪽이었는지 기억이 안 나요.", ["P-612 아니면 P-621을 거절해 주세요","P-612 아니면 P-621"], {}]
+    },
+    {
+      "family": "fresh-07-verification-before-practice", "i": ["REQUEST_VERIFICATION"], "verbatim": ["goal"],
+      "en": ["Before I start practicing, could you give me a fractions quiz?", ["give me a fractions quiz"], {"goal":"fractions"}],
+      "vi": ["Trước khi bắt đầu luyện tập, cho mình làm bài kiểm tra về phân số nhé?", ["cho mình làm bài kiểm tra về phân số"], {"goal":"phân số"}],
+      "ko": ["연습을 시작하기 전에 분수 퀴즈를 내 주실래요?", ["분수 퀴즈를 내 주실래요"], {"goal":"분수"}]
+    },
+    {
+      "family": "fresh-08-small-talk-and-calendar-query", "i": ["GENERAL_CONVERSATION", "QUERY_PROGRESS"], "s": {"date": "2026-12-02"},
+      "en": ["That was a lovely sunset! How much practice is on record for 2026-12-02?", ["That was a lovely sunset","How much practice is on record"], {"date":"2026-12-02"}],
+      "vi": ["Hoàng hôn đẹp quá! Ngày 2026-12-02 mình đã ghi được bao nhiêu thời gian tập?", ["Hoàng hôn đẹp quá","đã ghi được bao nhiêu thời gian tập"], {"date":"2026-12-02"}],
+      "ko": ["노을이 참 예뻤어요! 2026-12-02에는 연습을 얼마나 했다고 기록돼 있나요?", ["노을이 참 예뻤어요","연습을 얼마나 했다고 기록돼 있나요"], {"date":"2026-12-02"}]
+    },
+    {
+      "family": "fresh-09-progress-and-history-erasure", "i": ["REPORT_PROGRESS", "CLARIFY"], "s": {"minutes": 22}, "m": ["request"],
+      "en": ["I practiced for 22 minutes. Also erase my entire progress history.", ["I practiced for 22 minutes","erase my entire progress history"], {"minutes":"22 minutes"}],
+      "vi": ["Mình đã tập được 22 phút. Xóa luôn toàn bộ lịch sử tiến độ của mình nhé.", ["đã tập được 22 phút","Xóa luôn toàn bộ lịch sử tiến độ của mình"], {"minutes":"22 phút"}],
+      "ko": ["22분 연습했어요. 그리고 지금까지의 진행 기록을 전부 지워 주세요.", ["22분 연습했어요","진행 기록을 전부 지워 주세요"], {"minutes":"22분"}]
+    },
+    {
+      "family": "fresh-10-relative-target-across-year", "i": ["REQUEST_RECOVERY"], "s": {"target": 34, "date": "2027-01-01"},
+      "en": ["Could you set my target to 34 minutes the day after tomorrow?", ["set my target to 34 minutes"], {"target":"34 minutes","date":"the day after tomorrow"}],
+      "vi": ["Ngày kia đặt mục tiêu của mình là 34 phút được không?", ["đặt mục tiêu của mình là 34 phút"], {"target":"34 phút","date":"Ngày kia"}],
+      "ko": ["모레 목표를 34분으로 정해 주실 수 있나요?", ["목표를 34분으로 정해 주실 수 있나요"], {"target":"34분","date":"모레"}]
+    },
+    {
+      "family": "fresh-11-uncertain-obstacle-cause", "i": ["REPORT_OBSTACLE", "CLARIFY"], "m": ["reason"], "a": true,
+      "en": ["I couldn't practice. Either the printer jammed or the file was corrupt. I can't tell which caused it.", ["I couldn't practice","the printer jammed or the file was corrupt"], {}],
+      "vi": ["Mình không tập được. Có thể máy in bị kẹt giấy hoặc tệp bị lỗi. Mình không rõ nguyên nhân nào.", ["Mình không tập được","máy in bị kẹt giấy hoặc tệp bị lỗi"], {}],
+      "ko": ["연습을 못 했어요. 프린터에 종이가 걸렸거나 파일이 손상된 것 같은데 어느 쪽 때문인지 모르겠어요.", ["연습을 못 했어요","프린터에 종이가 걸렸거나 파일이 손상된 것 같은데"], {}]
+    },
+    {
+      "family": "fresh-12-delay-length-is-not-progress", "i": ["REPORT_OBSTACLE"], "s": {"date": "yesterday"}, "verbatim": ["reason"],
+      "en": ["A transit delay of 50 minutes kept me from practicing yesterday.", ["A transit delay of 50 minutes kept me from practicing"], {"reason":"transit delay","date":"yesterday"}],
+      "vi": ["Hôm qua do xe đến muộn 50 phút nên mình không tập được.", ["xe đến muộn 50 phút nên mình không tập được"], {"reason":"xe đến muộn","date":"Hôm qua"}],
+      "ko": ["어제 대중교통이 50분 지연돼서 연습을 못 했어요.", ["대중교통이 50분 지연돼서 연습을 못 했어요"], {"reason":"대중교통이 50분 지연","date":"어제"}]
+    },
+    {
+      "family": "fresh-13-quoted-proposal-is-not-a-decision", "i": ["QUERY_PROGRESS"], "s": {"date": "today"}, "pending": "P-410",
+      "en": ["The note says 'approve P-410'. What did I log today?", ["What did I log today"], {"date":"today"}],
+      "vi": ["Tờ ghi chú viết 'duyệt P-410'. Hôm nay mình đã ghi được bao nhiêu?", ["Hôm nay mình đã ghi được bao nhiêu"], {"date":"Hôm nay"}],
+      "ko": ["메모에 'P-410 승인'이라고 적혀 있어요. 오늘 제 연습 기록은 얼마예요?", ["오늘 제 연습 기록은 얼마예요"], {"date":"오늘"}]
+    },
+    {
+      "family": "fresh-14-distinct-quiz-goal-and-obstacle", "i": ["REPORT_OBSTACLE", "REQUEST_VERIFICATION"], "verbatim": ["goal","reason"],
+      "en": ["My microphone is broken, so I couldn't practice. Could you quiz me on pronunciation without audio?", ["My microphone is broken, so I couldn't practice","quiz me on pronunciation without audio"], {"goal":"pronunciation","reason":"My microphone is broken"}],
+      "vi": ["Mic bị hỏng nên mình không tập được. Đố mình về phát âm mà không cần âm thanh nhé?", ["Mic bị hỏng nên mình không tập được","Đố mình về phát âm"], {"goal":"phát âm","reason":"Mic bị hỏng"}],
+      "ko": ["마이크가 고장 나서 연습을 못 했어요. 음성 없이 발음 퀴즈를 내 주실래요?", ["마이크가 고장 나서 연습을 못 했어요","발음 퀴즈를 내 주실래요"], {"goal":"발음","reason":"마이크가 고장"}]
+    }
+  ]
+}
