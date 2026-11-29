@@ -1,6 +1,6 @@
 # Personal Accountability AI
 
-[English](RESEARCH_ROADMAP.md) | [한국어](RESEARCH_ROADMAP.ko.md) | [Tiếng Việt](RESEARCH_ROADMAP.vi.md)
+[English](RESEARCH_ROADMAP.md) | [한국어](RESEARCH_ROADMAP.ko.md) | [Tiếng Việt](RESEARCH_ROADMAP.vi.md) | [Bahasa Indonesia](RESEARCH_ROADMAP.id.md)
 
 ![Python Versions](https://img.shields.io/badge/Python-3.11-blue)
 
@@ -10,6 +10,14 @@
 **Status:** Research & Planning  
 **Initial Experiment:** 7 days  
 **Development Strategy:** Python Prototype → Model Research → Rust Runtime
+
+## Status after the develop merge
+
+- **Implemented.** The Discord and terminal MVP and optional Streamlit dashboard share the goal, quiz, and confirmation workflows. Vocabulary recall uses logistic regression, with personalization after five eligible reviews. [Application README](../README.md)
+- **Shadow mode.** LinUCB records and scores observations while the opted-in schedule continues to control check-in delivery. Its simulated performance depends on the cost assigned to nudges. [Check-in report](../experiments/checkin_bandit/REPORT.md)
+- **Measured offline.** The temporal decision benchmark compares statistics, logistic regression and LSTM on disjoint mechanism families. The SLAM pilot compares statistical, logistic, GRU, LSTM and MLP models on disjoint learners. [Temporal decision](../experiments/decision_model/results/REPORT.md) · [Knowledge tracing](../experiments/knowledge_tracing/results/REPORT.md)
+- **Pending validation.** Phase 2B awaits independent annotation of 60 unlabeled candidates across 20 scenario families. SS.1 has TinyLlama hidden-state inspection and a single-neuron ablation demo. Systematic probing and evaluation remain open. [Phase 2B](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
+- **Planned.** Fresh sealed temporal families and development-only fixes to the recorded benchmark controls precede any decision on additional sequence models, distillation or critics. The historical v0.2 proposal below keeps the original milestones. [Research notebooks and protocols](../experiments/README.md)
 
 ---
 
@@ -545,11 +553,7 @@ Architecture changes should be supported by experimental evidence rather than is
 
 ## 16. Project Status
 
-This README describes a proposed architecture and experimental roadmap.
-
-The system has not yet been validated through completed experiments.
-
-Model-performance claims, behavioral improvements, and deployment capabilities should not be considered established until the corresponding implementations and evaluations are completed.
+The v0.2 checklist records the initial proposal. The status summary above links to the merged implementation and measured benchmarks. Behavioral impact and deployment claims need their own evaluation.
 
 ### Guiding Principle
 

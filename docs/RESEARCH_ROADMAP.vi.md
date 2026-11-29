@@ -1,6 +1,6 @@
 # Personal Accountability AI
 
-[English](RESEARCH_ROADMAP.md) | [한국어](RESEARCH_ROADMAP.ko.md) | [Tiếng Việt](RESEARCH_ROADMAP.vi.md)
+[English](RESEARCH_ROADMAP.md) | [한국어](RESEARCH_ROADMAP.ko.md) | [Tiếng Việt](RESEARCH_ROADMAP.vi.md) | [Bahasa Indonesia](RESEARCH_ROADMAP.id.md)
 
 ![Python Versions](https://img.shields.io/badge/Python-3.11-blue)
 
@@ -10,6 +10,14 @@
 **Trạng thái:** Nghiên cứu và lập kế hoạch  
 **Thời gian thử nghiệm ban đầu:** 7 ngày  
 **Chiến lược phát triển:** Python Prototype → Nghiên cứu mô hình → Rust Runtime
+
+## Trạng thái sau khi hợp nhất develop
+
+- **Đã triển khai.** Discord, chat terminal và dashboard Streamlit tùy chọn dùng chung luồng mục tiêu, xác nhận và quiz. Mô hình recall logistic cá nhân hóa sau năm lượt ôn đủ điều kiện. [README tiếng Việt](../README.vi.md)
+- **Shadow mode.** LinUCB quan sát và chấm điểm kết quả. Lịch người dùng đã bật vẫn quyết định thời điểm gửi. Kết quả mô phỏng phụ thuộc vào chi phí gán cho mỗi lời nhắc. [Báo cáo bandit](../experiments/checkin_bandit/REPORT.md)
+- **Đã đo ngoại tuyến.** Mô hình quyết định theo thời gian đã so sánh thống kê, hồi quy logistic và LSTM trên các nhóm cơ chế tách biệt. Pilot SLAM chia theo người học và có kết quả GRU, LSTM cùng các đường cơ sở. [Mô hình quyết định](../experiments/decision_model/results/REPORT.md) · [Knowledge tracing](../experiments/knowledge_tracing/results/REPORT.md)
+- **Chờ kiểm chứng.** Phase 2B có 60 mẫu chưa gán nhãn trong 20 nhóm, chờ người đánh giá độc lập. SS.1 có kiểm tra trạng thái ẩn TinyLlama và minh họa loại bỏ đóng góp của một neuron. Thăm dò và đánh giá hệ thống còn chờ thực hiện. [Phase 2B](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
+- **Kế hoạch.** Dùng dữ liệu phát triển để sửa các phép kiểm soát của benchmark đã ghi nhận và niêm phong các nhóm đánh giá mới trước khi quyết định thử thêm mô hình chuỗi, distillation hoặc critic. Bản thảo v0.2 bên dưới lưu các mốc ban đầu. [Notebook và quy trình](../experiments/README.md)
 
 ---
 
@@ -578,11 +586,7 @@ Các thay đổi kiến trúc nên được hỗ trợ bởi bằng chứng th�
 
 ## 16. Trạng thái dự án
 
-README này mô tả kiến trúc dự kiến và lộ trình nghiên cứu.
-
-Hệ thống chưa được xác minh thông qua những thử nghiệm hoàn chỉnh.
-
-Các tuyên bố về hiệu năng mô hình, cải thiện hành vi và khả năng triển khai không được xem là đã chứng minh cho đến khi những thử nghiệm tương ứng được hoàn thành.
+Danh sách v0.2 lưu các mốc của bản đề xuất ban đầu. Phần cập nhật đầu tài liệu dẫn đến bằng chứng triển khai và kết quả đã đo. Hiệu quả hành vi và khả năng triển khai cần được đánh giá riêng.
 
 ### Nguyên tắc phát triển
 

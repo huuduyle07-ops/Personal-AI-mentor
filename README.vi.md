@@ -1,6 +1,6 @@
 # Personal Accountability AI
 
-[English](README.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md)
+[English](README.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 Trợ lý Discord ưu tiên xử lý cục bộ, đã có bản triển khai hoạt động cho cuộc thi dự án SOL-AIM 2026, với hạn nộp sản phẩm cuối cùng vào ngày 2 tháng 12 năm 2026. Hệ thống quản lý một mục tiêu lặp lại hằng ngày cho một người dùng Discord được chỉ định, gửi tin nhắn hỏi tiến độ theo giờ Hàn Quốc (KST) khi người dùng chủ động đăng ký, phân biệt thời gian tự báo cáo với kết quả kiểm tra kiến thức, và yêu cầu phê duyệt trước khi điều chỉnh mục tiêu.
 
@@ -42,6 +42,10 @@ uv --cache-dir .uv-cache run python bot.py
 | `OLLAMA_TIMEOUT` | Không | `10` giây; phạm vi cho phép từ 0.1 đến 60 giây |
 
 Các tên cũ `DISCORD_BOT_TOKEN` và `GUILD_ID` vẫn được chấp nhận nếu biến chính thức tương ứng chưa được đặt. Giờ mặc định trong biến môi trường được áp dụng khi bật check-in; sau khi khởi động lại, hệ thống tiếp tục dùng lựa chọn đã lưu của người dùng. Hệ thống sử dụng múi giờ `Asia/Seoul`; trên Windows không có cơ sở dữ liệu múi giờ, hệ thống dùng UTC+09:00 thay thế, tương ứng với giờ Hàn Quốc hiện tại.
+
+## Chat cục bộ và dashboard
+
+Chạy `uv run --locked python chat.py` để dùng chung luồng hội thoại với Discord. Mở dashboard bằng `uv run --locked --extra dashboard streamlit run dashboard.py` tại `localhost:8501`. Dashboard có tab chat, tiến độ, từ cần ôn, chính sách check-in và luyện tập. Có thể nhập từ vựng qua tệp ghi chú và lưu sau khi xác nhận. [Chi tiết dashboard](README.md#machine-learning-features-and-benchmarks)
 
 ## Thiết lập Discord
 
@@ -106,11 +110,11 @@ Cài riêng Ollama và mô hình cục bộ muốn dùng, đặt `OLLAMA_ENABLED
 ## Kiểm thử và phát triển
 
 ```powershell
-uv run python -m pytest -q
+uv run python -m pytest tests/ -q
 uv run python check.py
 uv run python -m compileall -q bot.py core.py config.py scheduler.py router.py verification.py recovery.py memory.py llm_adapter.py time_utils.py
 # Bao gồm kiểm thử lưu, tải lại và đánh giá mô hình:
-uv run --extra research python -m pytest -q
+uv run --extra research python -m pytest tests/ -q
 ```
 
 Kiểm thử dùng cơ sở dữ liệu SQLite tạm chứa dữ liệu tổng hợp và mock Discord/Ollama. Không cần token, bot đang chạy, mô hình cục bộ hay dịch vụ bên ngoài. Nếu chưa cài phần phụ thuộc bổ sung `research`, kiểm thử đánh giá mô hình sẽ được bỏ qua. Ba kiểm thử lõi ban đầu vẫn được giữ lại. Phạm vi bao gồm migration, lưu trữ bền vững, đầu vào không hợp lệ, kiểm tra quyền của mọi lệnh, thử lại/chống trùng/khởi động lại/tạm dừng lịch, chuyển trạng thái xác minh, ngăn phê duyệt đề xuất cũ và toàn bộ luồng lệnh đầu cuối.
@@ -130,12 +134,16 @@ Mặc định chia 240/80/160 mẫu từ các nhóm mẫu kịch bản không gi
 
 ## Đã hoàn thành, thử nghiệm và kế hoạch tiếp theo
 
-MVP đã hoàn thành: các lệnh gốc, lưu bền vững báo cáo tiến độ, DM check-in theo KST khi người dùng đăng ký, tạm dừng/tiếp tục, tổng kết hằng ngày, kiểm tra từ vựng, điều chỉnh mục tiêu trong ngày sau phê duyệt, lịch sử, định tuyến theo quy tắc và tư vấn cục bộ tùy chọn có phản hồi dự phòng.
+MVP đã có theo dõi mục tiêu, check-in KST tự nguyện, tổng kết, phê duyệt điều chỉnh, chat cục bộ và dashboard Streamlit tùy chọn. Quiz từ vựng dùng hồi quy logistic để ước lượng khả năng nhớ và cá nhân hóa sau năm lượt ôn đủ điều kiện. [Recall](experiments/forgetting_curve/REPORT.md) · [Cá nhân hóa](experiments/personalization/REPORT.md)
 
-Hạ tầng nghiên cứu đã hoàn thành: sinh dữ liệu tổng hợp, chia tập theo nhóm kịch bản, huấn luyện TF-IDF/logistic regression, lưu và tải lại mô hình, chỉ số phân loại, ma trận nhầm lẫn và so sánh với quy tắc. Kết quả tổng hợp chỉ đánh giá tập dữ liệu định tuyến này, không chứng minh hiệu quả hỗ trợ duy trì cam kết ở người dùng thực tế.
+LinUCB hiển thị đề xuất và học từ kết quả quan sát trong shadow mode. Bộ lập lịch cố định vẫn quyết định lúc gửi. Trong kịch bản mô phỏng chính, LinUCB có phần thưởng cao hơn lịch cố định và thấp hơn chính sách luôn giữ im lặng. [Báo cáo bandit](experiments/checkin_bandit/REPORT.md)
 
-Nghiên cứu tiếp theo: bổ sung kịch bản định tuyến và đặc trưng metadata đa dạng đã được rà soát; xác định bộ mô phỏng theo thời gian và quy ước đầu vào/đầu ra chuỗi trước khi so sánh LSTM hoặc Mamba; sau đó mới xem xét distillation hay critic với mục tiêu huấn luyện có cơ sở. Chưa có mô hình LSTM, Mamba, critic hay distillation nào được huấn luyện hoặc đánh giá. Embedding, tìm kiếm vector, suy luận đám mây, theo dõi iOS, hàng đợi ưu tiên/trì hoãn tổng quát và triển khai công khai nằm ngoài MVP này. Hiện `DEFER` chỉ đề nghị hoãn thủ công; chưa có worker tự động xử lý suy luận trì hoãn.
+Nghiên cứu ngoại tuyến đã so sánh hồi quy logistic và LSTM trên các nhóm cơ chế theo thời gian, cùng GRU và LSTM trên tập SLAM chia theo người học. Kết quả gắn với từng bài toán và cách chia tập. Bot tiếp tục định tuyến theo quy tắc. [Mô hình quyết định](experiments/decision_model/results/REPORT.md) · [Knowledge tracing](experiments/knowledge_tracing/results/REPORT.md)
+
+Phase 2B có 60 mẫu chưa gán nhãn thuộc 20 nhóm kịch bản, đang chờ người đánh giá độc lập. Chưa có mẫu sẵn sàng huấn luyện. SS.1 có notebook kiểm tra trạng thái ẩn TinyLlama và một minh họa can thiệp một neuron. Thăm dò và đánh giá rộng hơn còn chờ thực hiện. [Phase 2B](experiments/dataset_acquisition/README.md) · [SS.1](experiments/semantic_specialization/README.md) · [Notebook nghiên cứu](experiments/README.md)
+
+Các bước tiếp theo gồm rà soát dữ liệu, xây dựng tập đánh giá theo thời gian mới có niêm phong và chỉ thử Tiny Mamba, distillation hoặc critic khi các đường cơ sở và mục tiêu đánh giá đủ rõ. Hiện `DEFER` đề nghị người dùng hoãn tác vụ thủ công.
 
 Giới hạn quyền riêng tư: SQLite chưa được mã hóa và chưa có giao diện tự động quản lý thời hạn lưu hoặc xóa dữ liệu cá nhân. Người có quyền truy cập hệ thống tệp cục bộ có thể đọc dữ liệu. Discord lưu giữ những tin nhắn được truyền qua nền tảng. Quyền truy cập của một người dùng được kiểm tra tại lớp tích hợp Discord; thư viện nghiệp vụ là API cục bộ dành cho bên gọi đáng tin cậy. Không tự động thu thập hội thoại riêng tư để huấn luyện. Log không chứa nội dung tin nhắn, bản ghi cá nhân hay token. Thông tin bí mật, cơ sở dữ liệu, cache và sản phẩm thực nghiệm được loại khỏi theo dõi của Git. Trợ lý không chẩn đoán tình trạng sức khỏe hay suy đoán ý định từ tốc độ phản hồi.
 
-Bản đề xuất kiến trúc tiếng Việt trước đây được giữ trong [docs/RESEARCH_ROADMAP.vi.md](docs/RESEARCH_ROADMAP.vi.md); bản tiếng Anh ở [docs/RESEARCH_ROADMAP.md](docs/RESEARCH_ROADMAP.md). Đây là những ý tưởng cho tương lai, không phải danh sách tính năng đã triển khai. Bằng chứng triển khai và kiểm chứng nằm trong [docs/IMPLEMENTATION_LOG.md](docs/IMPLEMENTATION_LOG.md).
+Xem lịch sử triển khai trong [nhật ký triển khai](docs/IMPLEMENTATION_LOG.md) và tiến độ nghiên cứu cùng bản đề xuất ban đầu trong [lộ trình tiếng Việt](docs/RESEARCH_ROADMAP.vi.md).

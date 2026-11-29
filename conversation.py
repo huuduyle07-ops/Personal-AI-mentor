@@ -10,6 +10,8 @@ import active_quiz
 import chat_context
 import focus
 
+from dm_dialogue import Dialogue
+from dm_durations import duration_candidate
 from dm_intents import (
     APPROVE, BARE_DURATION, CHAT, CLARIFY, OBSTACLE, QUERY, QUIZ, RECOVER, REJECT, REPORT,
     Interpretation, action, interpret, normalized, quiz_answer, rule_actions, validate,
@@ -83,6 +85,7 @@ class Conversation:
     def __init__(self, store, allowed_user_id, adapter, recovery, verification, today, importer=None):
         self.store, self.allowed_user_id = store, allowed_user_id
         self.adapter, self.recovery, self.verification = adapter, recovery, verification
+        self.dialogue = Dialogue(store, recovery)
         self.importer = importer
         self.active = active_quiz.ActiveQuiz(store, verification)
         self.today = today
@@ -104,26 +107,34 @@ class Conversation:
             if await asyncio.to_thread(self._seen, message_id):
                 return None
             result = None
+            candidate = None
             if sent_day == self.today():
-                # While a quiz is waiting, a short reply that isn't a known request is the answer.
-                pending = await asyncio.to_thread(self._pending_quiz, user, sent_day)
-                active = await asyncio.to_thread(self.active.pending, user, sent_day, window=QUIZ_REPLY_WINDOW)
-                known = rule_actions(text) is not None
-                typed = active_answer(text, pending) if active and not known else None
-                answer = quiz_answer(text) if pending and not known else None
-                if typed:
-                    result = Interpretation([action("ANSWER_ACTIVE", id=active, answer=typed)], "rule")
-                elif answer:
-                    result = Interpretation([action("ANSWER_QUIZ", id=pending, answer=answer)], "rule")
+                known = rule_actions(text)
+                candidate = duration_candidate(text, known)
+                if candidate:
+                    result = Interpretation([action(candidate.intent, **candidate.slots)], "duration")
                 else:
-                    result = await interpret(text, self.adapter)
+                    # While a quiz is waiting, a short reply that isn't a known request is the answer.
+                    pending = await asyncio.to_thread(self._pending_quiz, user, sent_day)
+                    active = await asyncio.to_thread(self.active.pending, user, sent_day, window=QUIZ_REPLY_WINDOW)
+                    typed = active_answer(text, pending) if active and not known else None
+                    answer = quiz_answer(text) if pending and not known else None
+                    if typed:
+                        result = Interpretation([action("ANSWER_ACTIVE", id=active, answer=typed)], "rule")
+                    elif answer:
+                        result = Interpretation([action("ANSWER_QUIZ", id=pending, answer=answer)], "rule")
+                    else:
+                        result = await interpret(text, self.adapter)
                 log.warning(
                     "DM interpretation: source=%s, intents=%s, latency_ms=%s",
                     result.source,
                     [action.get("intent") for action in result.actions],
                     result.latency_ms,
                 )
-            if result is not None and focus_request(result, text):
+            if candidate is not None:
+                reply = await asyncio.to_thread(self._commit, user, message_id, text, sent_day, lang, result, reply_to,
+                                                candidate)
+            elif result is not None and focus_request(result, text):
                 if not await asyncio.to_thread(self._accept, user, message_id, sent_day, result):
                     return None
                 snapshot = await asyncio.to_thread(focus.snapshot, self.store, self.verification, user)
@@ -236,7 +247,7 @@ class Conversation:
         with self.store.connect() as db:
             return db.execute("SELECT 1 FROM dm_receipts WHERE message_id=?", (message_id,)).fetchone() is not None
 
-    def _commit(self, user, message_id, text, sent_day, lang, result, reply_to):
+    def _commit(self, user, message_id, text, sent_day, lang, result, reply_to, candidate=None):
         with self.store.transaction() as db:
             receipt = db.execute("INSERT OR IGNORE INTO dm_receipts(message_id,user_id) VALUES(?,?)",
                                  (message_id, user))
@@ -247,12 +258,14 @@ class Conversation:
                 return say(lang, "The KST day changed. Please send your request again for today.",
                            "Đã sang ngày mới theo giờ Hàn Quốc. Bạn hãy gửi lại yêu cầu cho hôm nay.",
                            "한국 시간으로 날짜가 바뀌었어요. 오늘 요청을 다시 보내 주세요.")
-            if result.source not in {"rule", "input_limit", "disabled"}:
+            if result.source not in {"rule", "duration", "input_limit", "disabled"}:
                 record(db, user, sent_day, "dm_interpretation",
                        {"outcome": result.source, "reason": result.reason, "latency_ms": result.latency_ms},
                        "model_interpretation" if result.source == "ollama" else "system")
             db.execute("SAVEPOINT dm_action")
             try:
+                if candidate is not None and candidate.intent != REPORT:
+                    return self.dialogue.submit(db, user, sent_day, candidate, lang)
                 return self._dispatch(db, user, sent_day, receipt.lastrowid, result, text, lang, reply_to)
             except ValueError as error:
                 db.execute("ROLLBACK TO dm_action")
@@ -272,6 +285,10 @@ class Conversation:
                 if kind in {"PENDING_DECISION", "CONFIRM_DRAFT"}:
                     return study_notes.confirm(db, user, day)
                 return study_notes.cancel(db, user)
+            reply = self.dialogue.decide(db, user, day, first, lang,
+                                         has_draft=self._pending_draft(db, user, day) is not None)
+            if reply:
+                return reply
             if kind == "PENDING_DECISION":
                 if reply_to is not None and normalized(text).rstrip(".! ") == "được chứ":
                     prompt = db.execute("SELECT json_extract(payload,'$.proposal_id') AS proposal_id FROM events "
@@ -324,7 +341,7 @@ class Conversation:
         if CLARIFY in kinds or CHAT in kinds:
             log.info("DM stage=dispatch outcome=clarify source=%s reason=%s", result.source, result.reason or kind)
             return clarification(lang, text)
-        plan = self.store.plan(db, user, day)
+        plan = self.store.plan_snapshot(db, user, day)
         prior = self._latest(db, user, day)
         if prior is not None and any(item["intent"] == REPORT and item["minutes"] == prior["minutes"] for item in actions):
             # Repeating the recorded total changes nothing, so it needs no draft or confirmation.
@@ -352,7 +369,7 @@ class Conversation:
         words = normalized(text).strip(".! ")
         named_korean = any(word in words for word in ("korean", "tiếng hàn", "한국어"))
         other_goal = named_korean and normalized(plan["title"]) not in {"korean", "tiếng hàn", "한국어"}
-        if (len(actions) > 1 or result.source == "ollama"
+        if (len(actions) > 1 or result.source in {"ollama", "duration"}
                 or (REPORT in kinds and (prior or other_goal or re.fullmatch(BARE_DURATION, words)))):
             draft = json.dumps(actions)
             report_id = prior["id"] if prior else None
@@ -442,7 +459,7 @@ class Conversation:
         db.execute("DELETE FROM dm_drafts WHERE user_id=?", (user,))
         if decision["intent"] == "DISCARD_DRAFT":
             return say(lang, "Draft discarded.", "Đã hủy bản nháp.", "초안을 취소했어요.")
-        plan = self.store.plan(db, user, day)
+        plan = self.store.plan_snapshot(db, user, day)
         latest = self._latest(db, user, day)
         if plan["revision"] != draft["revision"] or draft["report_id"] != (latest["id"] if latest else None):
             return say(lang, "Your plan or reported total changed since that draft. Please send an updated request.",

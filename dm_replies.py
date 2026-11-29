@@ -58,6 +58,9 @@ def obstacle(lang, reason):
 
 def domain_message(lang, error):
     message = str(error)
+    if "approved carryover" in message:
+        return say(lang, message, "Hôm nay có thời gian đã được chuyển theo đề xuất được duyệt. Không thể đổi mục tiêu hôm nay.",
+                   "오늘 계획에 이미 승인된 이월 시간이 있어 오늘 목표를 변경할 수 없어요.")
     if "/setgoal" in message:
         return say(lang, message, "Hãy tạo mục tiêu trước bằng /setgoal.", "/setgoal로 목표를 먼저 만들어 주세요.")
     if "No pending proposal" in message:
@@ -125,18 +128,80 @@ def draft_reply(lang, actions, plan, prior, remaining, day, number):
                f"(또는 “확인 #{number}” / “취소 #{number}”). 계획 변경은 별도로 승인해 주세요.")
 
 
-def proposal_reply(lang, proposal):
+def proposal_reply(lang, proposal, *, numbered=False):
     number, target = proposal["id"], proposal["proposed_target"]
     if "remaining" in proposal:
         remaining, date, future = proposal["remaining"], proposal["next_day"], proposal["next_target"]
         vi = f"Chuyển {remaining} phút còn lại sang ngày mai ({date})? Mục tiêu hôm nay sẽ là {target} phút, ngày mai là {future} phút."
         ko = f"남은 {remaining}분을 내일({date})로 미룰까요? 오늘 목표는 {target}분, 내일 목표는 {future}분이 됩니다."
+    elif proposal.get("explicit_target"):
+        old = proposal["original_target"]
+        vi = f"Đổi mục tiêu hôm nay từ {old} thành {target} phút? Mục tiêu hằng ngày vẫn giữ nguyên."
+        ko = f"오늘 목표를 {old}분에서 {target}분으로 변경할까요? 매일의 목표는 그대로예요."
     else:
         vi = f"Giảm mục tiêu hôm nay xuống {target} phút?"
         ko = f"오늘 목표를 {target}분으로 줄일까요?"
+    if numbered:
+        return say(lang, f"Proposal #{number}. {proposal['explanation']} Reply “approve #{number}” to apply or “cancel” to discard.",
+                   f"Đề xuất #{number}. {vi} Gửi “đồng ý #{number}” để duyệt hoặc “hủy” để hủy.",
+                   f"제안 #{number}. {ko} 적용하려면 “승인 #{number}”, 취소하려면 “취소”라고 답해 주세요.")
     return say(lang, f"Proposal #{number}: {proposal['explanation']} Reply approve or reject "
                f"(or “approve #{number}” / “reject #{number}”).",
                f"Đề xuất #{number}. {vi} Gửi “đồng ý” để duyệt hoặc “không” để từ chối "
                f"(hoặc “đồng ý #{number}” / “từ chối #{number}”). "
                "Bạn cũng có thể dùng Reply trên chính tin nhắn này và trả lời “được chứ” để duyệt.",
                f"제안 #{number}. {ko} “승인” 또는 “거절”이라고 답해 주세요 (또는 “승인 #{number}” / “거절 #{number}”).")
+
+
+def dialogue_reply(lang, key, *, number=None):
+    responses = {
+        "target_day": ("Which day is this for? Reply “today” to specify today's target (KST).",
+                       "Bạn muốn đổi mục tiêu ngày nào? Hãy trả lời “hôm nay” theo giờ Hàn Quốc.",
+                       "어느 날의 목표를 바꿀까요? 한국 시간 기준으로 오늘이면 “오늘”이라고 답해 주세요."),
+        "transfer_day": ("Do you want to move those minutes from today to tomorrow (KST)? Reply “tomorrow” to specify.",
+                         "Bạn muốn chuyển số phút đó từ hôm nay sang ngày mai theo giờ Hàn Quốc? Hãy trả lời “ngày mai”.",
+                         "한국 시간 기준으로 오늘 시간을 내일로 옮길까요? “내일”이라고 답해 주세요."),
+        "target_scope": ("I can propose a target for today here. Use /setgoal to change the recurring goal.",
+                         "Ở đây tôi có thể đề xuất mục tiêu hôm nay. Dùng /setgoal để đổi mục tiêu hằng ngày.",
+                         "여기서는 오늘 목표를 제안할 수 있어요. 매일의 목표는 /setgoal로 변경해 주세요."),
+        "transfer_scope": ("I can propose moving today's remaining minutes to tomorrow.",
+                           "Tôi có thể đề xuất chuyển số phút còn lại hôm nay sang ngày mai.",
+                           "오늘 남은 시간을 내일로 옮기는 제안을 할 수 있어요."),
+        "minutes": ("How many minutes should I use for this request?",
+                    "Bạn muốn dùng bao nhiêu phút cho yêu cầu này?", "이 요청에 몇 분을 적용할까요?"),
+        "operator": ("What should the new target be, or by how many minutes should it change? For example, “to 20 minutes” or “by 5 minutes”.",
+                     "Mục tiêu mới là bao nhiêu phút, hoặc cần thay đổi bao nhiêu phút? Hãy nêu rõ cả yêu cầu.",
+                     "목표를 몇 분으로 또는 몇 분만큼 변경할까요? 요청을 구체적으로 다시 알려 주세요."),
+        "report_first": ("Please record today's completed study total first. Then repeat the transfer request or reply “tomorrow”.",
+                         "Hãy ghi tổng số phút đã học hôm nay, sau đó gửi lại yêu cầu chuyển hoặc trả lời “ngày mai”.",
+                         "오늘 공부한 총시간을 먼저 기록해 주세요. 그다음 옮기기 요청을 다시 보내거나 “내일”이라고 답해 주세요."),
+        "incomplete": ("I need the missing details before I can propose a change. You can also reply “cancel”.",
+                       "Tôi cần thêm thông tin trước khi đưa ra đề xuất. Bạn cũng có thể trả lời “hủy”.",
+                       "제안하려면 정보가 더 필요해요. “취소”라고 답할 수도 있어요."),
+        "confirm": (f"Proposal #{number} is waiting. Reply “approve #{number}” to apply or “cancel” to discard.",
+                    f"Đề xuất #{number} đang chờ. Gửi “đồng ý #{number}” để duyệt hoặc “hủy” để hủy.",
+                    f"제안 #{number}이 대기 중이에요. 적용하려면 “승인 #{number}”, 취소하려면 “취소”라고 답해 주세요."),
+        "stale": ("The pending request expired or the plan changed. Please send the full request again.",
+                  "Yêu cầu đã hết hạn hoặc kế hoạch đã thay đổi. Hãy gửi lại đầy đủ yêu cầu.",
+                  "요청이 만료되었거나 계획이 변경되었어요. 요청 전체를 다시 보내 주세요."),
+        "cancelled": ("Request cancelled.", "Đã hủy yêu cầu.", "요청을 취소했어요."),
+        "conflict": ("Those details conflict with the pending request. Please restate the intended change.",
+                     "Thông tin này khác với yêu cầu đang chờ. Hãy nêu lại thay đổi bạn muốn.",
+                     "대기 중인 요청과 내용이 달라요. 원하는 변경 사항을 다시 알려 주세요."),
+        "unbound": ("Is that today's target or your completed study total? Please state which one you mean.",
+                    "Đó là mục tiêu hôm nay hay tổng thời gian đã học? Hãy nói rõ ý bạn.",
+                    "오늘 목표인가요, 실제 공부한 시간인가요? 어느 쪽인지 알려 주세요."),
+        "out_of_scope": ("I can help with study records and daily targets here.",
+                         "Ở đây tôi có thể giúp ghi thời gian học và đặt mục tiêu hôm nay.",
+                         "여기서는 공부 기록과 오늘 목표를 도와드릴 수 있어요."),
+        "negated": ("Okay. I left your study records and plan as they were.",
+                    "Được. Kế hoạch và thời gian học đã ghi vẫn giữ nguyên.",
+                    "네. 공부 기록과 계획은 그대로예요."),
+        "planned": ("To propose a plan change, tell me the new target and which day it applies to.",
+                    "Để đề xuất đổi kế hoạch, hãy cho biết mục tiêu mới và ngày áp dụng.",
+                    "계획 변경을 제안하려면 새 목표와 적용할 날짜를 알려 주세요."),
+        "unsupported": ("I couldn't identify a single study-time request. Please state the action, day, and amount you want.",
+                        "Hãy nêu rõ một yêu cầu về thời gian học, ngày áp dụng và số phút.",
+                        "원하는 공부 시간 변경이나 기록 한 가지와 날짜, 분을 알려 주세요."),
+    }
+    return say(lang, *responses[key])

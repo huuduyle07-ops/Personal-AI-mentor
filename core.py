@@ -30,6 +30,22 @@ class GoalStore:
                 yield db
 
     @staticmethod
+    def plan_snapshot(db, user_id, day):
+        """Read the effective plan without materializing a daily row."""
+        plan = db.execute("SELECT title,original_target,target,revision FROM daily_goals WHERE user_id=? AND day=?",
+                          (user_id, day)).fetchone()
+        if plan is None:
+            plan = db.execute("SELECT title,target_minutes AS original_target,target_minutes AS target,1 AS revision "
+                              "FROM goals WHERE user_id=?", (user_id,)).fetchone()
+        if plan is None:
+            raise ValueError("Create a goal first with /setgoal")
+        return plan
+
+    @staticmethod
+    def goal_revision(db, user_id):
+        return db.execute("SELECT MAX(id) FROM events WHERE user_id=? AND kind='goal_set'", (user_id,)).fetchone()[0]
+
+    @staticmethod
     def plan(db, user_id, day):
         goal = db.execute("SELECT * FROM goals WHERE user_id=?", (user_id,)).fetchone()
         if goal is None:

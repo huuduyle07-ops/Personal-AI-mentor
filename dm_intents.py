@@ -132,7 +132,7 @@ BARE = {
     APPROVE: {"approve", "approve it", "i approve", "đồng ý", "phê duyệt", "승인", "승인할게요", "승인해요"},
     REJECT: {"reject", "reject it", "i reject", "từ chối", "거절", "거절할게요"},
     "CONFIRM_DRAFT": {"confirm", "confirm it", "save it", "xác nhận", "확인"},
-    "DISCARD_DRAFT": {"discard", "discard it", "cancel", "hủy", "취소"},
+    "DISCARD_DRAFT": {"discard", "discard it", "cancel", "never mind", "forget it", "hủy", "thôi bỏ đi", "취소", "그만할래요"},
 }
 
 
@@ -155,7 +155,7 @@ def control(text):
         (APPROVE, "approve|i approve|đồng ý|phê duyệt|승인"),
         (REJECT, "reject|i reject|từ chối|거절"),
         ("CONFIRM_DRAFT", "confirm|i confirm|xác nhận|확인"),
-        ("DISCARD_DRAFT", "discard|hủy|취소"),
+        ("DISCARD_DRAFT", "discard|cancel|hủy|취소"),
     ):
         match = re.fullmatch(rf"(?:{verbs})\s+(?:proposal\s+)?#?([1-9][0-9]{{0,17}})[.!]?", text)
         if match:

@@ -328,6 +328,8 @@ Do not let an LLM create new policy categories by writing arbitrary JSON fields.
 
 Use pytest for the Python prototype.
 
+Tests must be derived from behavioral requirements, not from implementation details. Evaluation datasets must be independently constructed and frozen before benchmarking. Passing tests alone does not establish generalization.
+
 Minimum coverage should include:
 
 - Event priority ordering.
