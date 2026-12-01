@@ -30,6 +30,22 @@ class GoalStore:
                 yield db
 
     @staticmethod
+    def plan_snapshot(db, user_id, day):
+        """Read the effective plan without materializing a daily row."""
+        plan = db.execute("SELECT title,original_target,target,revision FROM daily_goals WHERE user_id=? AND day=?",
+                          (user_id, day)).fetchone()
+        if plan is None:
+            plan = db.execute("SELECT title,target_minutes AS original_target,target_minutes AS target,1 AS revision "
+                              "FROM goals WHERE user_id=?", (user_id,)).fetchone()
+        if plan is None:
+            raise ValueError("Create a goal first with /setgoal")
+        return plan
+
+    @staticmethod
+    def goal_revision(db, user_id):
+        return db.execute("SELECT MAX(id) FROM events WHERE user_id=? AND kind='goal_set'", (user_id,)).fetchone()[0]
+
+    @staticmethod
     def plan(db, user_id, day):
         goal = db.execute("SELECT * FROM goals WHERE user_id=?", (user_id,)).fetchone()
         if goal is None:
@@ -108,12 +124,12 @@ class GoalStore:
             record(db, user_id, day, "progress_reported", {"minutes": minutes, "report_id": result.lastrowid})
             return ReportResult(result.lastrowid, changed=True)
 
-    def summary(self, user_id, day, *, db=None):
+    def summary(self, user_id, day, *, db=None, materialize=True):
         valid_day(day)
         with (self.connect() if db is None else nullcontext(db)) as db:
             if not db.execute("SELECT 1 FROM goals WHERE user_id=?", (user_id,)).fetchone():
                 return None
-            plan = self.plan(db, user_id, day)
+            plan = (self.plan if materialize else self.plan_snapshot)(db, user_id, day)
             report = db.execute(
                 "SELECT * FROM progress_events WHERE user_id=? AND day=? ORDER BY id DESC LIMIT 1",
                 (user_id, day),

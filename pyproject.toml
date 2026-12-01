@@ -19,7 +19,47 @@ dashboard = [
     "faster-whisper>=1.1",
     "streamlit>=1.40",
 ]
+notebooks = [
+    "ipykernel>=6.29,<8",
+    "matplotlib>=3.9,<4",
+]
+experiments = [
+    "matplotlib>=3.9,<4",
+    "psutil>=7,<8",
+    "pyarrow>=19,<24",
+    "scikit-learn>=1.9.1,<2",
+    "tzdata>=2026.2; sys_platform == 'win32'",
+]
+cpu = [
+    "torch>=2.15,<3",
+]
+cuda = [
+    "accelerate>=1.16,<2; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "bitsandbytes>=0.50.2,<1; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "peft>=0.22,<1; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "safetensors>=0.8,<1; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "torch==2.15.0+cu132; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "transformers>=5.24.1,<6; sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
 
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+    { index = "pytorch-cu132", extra = "cuda", marker = "sys_platform == 'win32' and platform_machine == 'AMD64'" },
+]
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",

@@ -71,6 +71,10 @@ DM_TABLES = (
         proposal_id INTEGER PRIMARY KEY REFERENCES recovery_proposals(id),
         report_id INTEGER, next_day TEXT NOT NULL, next_title TEXT NOT NULL,
         next_target INTEGER NOT NULL, next_revision INTEGER NOT NULL)""",
+    """CREATE TABLE IF NOT EXISTS dm_dialogues (
+        user_id INTEGER PRIMARY KEY, day TEXT NOT NULL, state TEXT NOT NULL,
+        intent TEXT NOT NULL, slots TEXT NOT NULL, revision INTEGER NOT NULL, goal_revision INTEGER,
+        expires_at TEXT NOT NULL, proposal_id INTEGER REFERENCES recovery_proposals(id))""",
     # Vocabulary the user added from their own notes, after confirming the extracted list.
     """CREATE TABLE IF NOT EXISTS user_vocab (
         id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, word TEXT NOT NULL, answers TEXT NOT NULL,

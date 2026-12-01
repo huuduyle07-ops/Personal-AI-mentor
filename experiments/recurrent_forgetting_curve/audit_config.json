@@ -1,0 +1,11 @@
+{
+  "source_rows": 1000000,
+  "source_sha256": "7c9b42d7c9a344411db88927eda6fa0dc9955bb79bc725caee6e8e0033eb1481",
+  "source_doi": "10.7910/DVN/N8XJME",
+  "minimum_prior_sessions_for_order": 2,
+  "long_gap_seconds": 3600,
+  "minimum_order_targets_per_partition": 1000,
+  "minimum_order_learners_per_partition": 50,
+  "minimum_long_gap_order_targets_per_partition": 100,
+  "minimum_long_gap_order_learners_per_partition": 25
+}

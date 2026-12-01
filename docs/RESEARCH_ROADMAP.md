@@ -1,6 +1,6 @@
 # Personal Accountability AI
 
-[English](RESEARCH_ROADMAP.md) | [한국어](RESEARCH_ROADMAP.ko.md) | [Tiếng Việt](RESEARCH_ROADMAP.vi.md)
+[English](RESEARCH_ROADMAP.md) | [한국어](RESEARCH_ROADMAP.ko.md) | [Tiếng Việt](RESEARCH_ROADMAP.vi.md) | [Bahasa Indonesia](RESEARCH_ROADMAP.id.md)
 
 ![Python Versions](https://img.shields.io/badge/Python-3.11-blue)
 
@@ -10,6 +10,16 @@
 **Status:** Research & Planning  
 **Initial Experiment:** 7 days  
 **Development Strategy:** Python Prototype → Model Research → Rust Runtime
+
+## Academic freeze status
+
+- **Implemented.** The Discord and terminal MVP and optional Streamlit dashboard share the goal, quiz, and confirmation workflows. Vocabulary recall uses logistic regression, with personalization after five eligible reviews. [Application README](../README.md)
+- **Shadow mode.** LinUCB records and scores observations while the opted-in schedule continues to control check-in delivery. Its simulated performance depends on the cost assigned to nudges. [Check-in report](../experiments/checkin_bandit/REPORT.md)
+- **Measured offline.** The temporal decision benchmark compares statistics, logistic regression and LSTM on disjoint mechanism families. The SLAM pilot compares statistical, logistic, GRU, LSTM and MLP models on disjoint learners. [Temporal decision](../experiments/decision_model/results/REPORT.md) · [Knowledge tracing](../experiments/knowledge_tracing/results/REPORT.md)
+- **DST.1 implemented and DST.2A audited.** The deterministic dialogue state machine is in the MVP. The frozen baseline and scorer controls were verified. The review gate is provisionally accepted. DST.2B and DST.2C are on hold until after academic submission. [Freeze report](PROJECT_FREEZE.md)
+- **Negative results.** The learned router did worse than rules and LinUCB did worse than silence at the primary simulated cost. The PM adapter had low exact extraction, and no teacher or decomposition qualified. [Research summary](RESEARCH_SUMMARY.md)
+- **Pending validation.** The separate teacher-data Phase 2B pilot awaits independent annotation of 60 unlabeled candidates across 20 scenario families. SS.1 contains an archived single-example demonstration. [Teacher-data pilot](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
+- **Planned.** Additional sequence models, on-policy distillation, GRPO, critics, ExoSelf, iOS ingestion and Rust remain proposals. The v0.2 architecture and checklist below preserve the original milestones. [Research notebooks and protocols](../experiments/README.md)
 
 ---
 
@@ -545,11 +555,7 @@ Architecture changes should be supported by experimental evidence rather than is
 
 ## 16. Project Status
 
-This README describes a proposed architecture and experimental roadmap.
-
-The system has not yet been validated through completed experiments.
-
-Model-performance claims, behavioral improvements, and deployment capabilities should not be considered established until the corresponding implementations and evaluations are completed.
+The v0.2 checklist records the initial proposal. The status summary above links to the merged implementation and measured benchmarks. Behavioral impact and deployment claims need their own evaluation.
 
 ### Guiding Principle
 

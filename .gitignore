@@ -19,6 +19,7 @@ data/
 # Local tooling and reproducible research outputs
 .uv-cache/
 .pytest_cache/
+.ipynb_checkpoints/
 experiments/router/artifacts/
 experiments/forgetting_curve/artifacts/
 

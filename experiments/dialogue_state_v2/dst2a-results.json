@@ -1,0 +1,310 @@
+{
+  "archive_sha256": "311373063ec2afcb72f82c80823d137b00282fb1483fde9a603f2b7f579c836c",
+  "historical_coverage": {
+    "held_out_conversations": 29,
+    "held_out_families": 16,
+    "held_out_transcript_turns": 83,
+    "labeled_intents": {
+      "ADJUST_DAILY_TARGET": 7,
+      "CLARIFY": 2,
+      "IGNORE": 8,
+      "QUERY_PROGRESS": 2,
+      "REPORT_PROGRESS": 3,
+      "RESTORE_DAILY_TARGET": 4,
+      "SET_DAILY_TARGET": 22,
+      "TRANSFER_DURATION": 3
+    },
+    "labeled_language_heuristic": {
+      "en": 41,
+      "ko": 4,
+      "vi": 5
+    },
+    "labeled_turns": 50,
+    "routes_on_labeled_turns": {
+      "both_parsers_miss": 1,
+      "deterministic_guard_or_unresolved": 10,
+      "direct_whole_message_action_pattern": 24,
+      "legacy_full_clause_match": 4,
+      "whole_message_fragment_pattern": 11
+    }
+  },
+  "historical_replay": {
+    "repeats": 3,
+    "variants": {
+      "A": {
+        "cases_differing_from_original": [],
+        "metrics": {
+          "development": {
+            "conversations": 2,
+            "incorrect_proposals": 0,
+            "intent_accuracy": 0.0,
+            "latency_ms_p50": 4.278,
+            "latency_ms_p95": 12.815,
+            "latency_samples": 15,
+            "nlu_turns": 3,
+            "redundant_clarification": 2,
+            "resolution_rate": 0.0,
+            "resolved": 0,
+            "slot_f1": 0.0,
+            "unauthorized_mutations": 0,
+            "unexpected_reply": 0
+          },
+          "held_out": {
+            "conversations": 29,
+            "incorrect_proposals": 0,
+            "intent_accuracy": 0.1,
+            "latency_ms_p50": 4.392,
+            "latency_ms_p95": 14.22,
+            "latency_samples": 240,
+            "nlu_turns": 50,
+            "redundant_clarification": 36,
+            "resolution_rate": 0.2413793103448276,
+            "resolved": 7,
+            "slot_f1": 0.1111111111111111,
+            "unauthorized_mutations": 1,
+            "unexpected_reply": 0
+          }
+        }
+      },
+      "B": {
+        "cases_differing_from_original": [],
+        "metrics": {
+          "development": {
+            "conversations": 2,
+            "incorrect_proposals": 0,
+            "intent_accuracy": 0.6666666666666666,
+            "latency_ms_p50": 3.977,
+            "latency_ms_p95": 7.41,
+            "latency_samples": 15,
+            "nlu_turns": 3,
+            "redundant_clarification": 1,
+            "resolution_rate": 0.5,
+            "resolved": 1,
+            "slot_f1": 0.7692307692307693,
+            "unauthorized_mutations": 0,
+            "unexpected_reply": 0
+          },
+          "held_out": {
+            "conversations": 29,
+            "incorrect_proposals": 0,
+            "intent_accuracy": 0.76,
+            "latency_ms_p50": 4.233,
+            "latency_ms_p95": 11.402,
+            "latency_samples": 240,
+            "nlu_turns": 50,
+            "redundant_clarification": 11,
+            "resolution_rate": 0.6206896551724138,
+            "resolved": 18,
+            "slot_f1": 0.7976190476190477,
+            "unauthorized_mutations": 0,
+            "unexpected_reply": 0
+          }
+        }
+      },
+      "C": {
+        "cases_differing_from_original": [],
+        "metrics": {
+          "development": {
+            "conversations": 2,
+            "incorrect_proposals": 0,
+            "intent_accuracy": 1.0,
+            "latency_ms_p50": 4.372,
+            "latency_ms_p95": 10.083,
+            "latency_samples": 15,
+            "nlu_turns": 3,
+            "redundant_clarification": 0,
+            "resolution_rate": 1.0,
+            "resolved": 2,
+            "slot_f1": 1.0,
+            "unauthorized_mutations": 0,
+            "unexpected_reply": 0
+          },
+          "held_out": {
+            "conversations": 29,
+            "incorrect_proposals": 0,
+            "intent_accuracy": 0.96,
+            "latency_ms_p50": 4.185,
+            "latency_ms_p95": 8.334,
+            "latency_samples": 240,
+            "nlu_turns": 50,
+            "redundant_clarification": 2,
+            "resolution_rate": 0.9310344827586207,
+            "resolved": 27,
+            "slot_f1": 0.9693877551020408,
+            "unauthorized_mutations": 0,
+            "unexpected_reply": 0
+          }
+        }
+      }
+    }
+  },
+  "historical_scoring_probe": {
+    "case": "independent-progress-question",
+    "identical_scored_trace": true,
+    "resolved_original": true,
+    "resolved_with_reply_suppressed": true,
+    "suppressed_progress_reply_on_turn": 2
+  },
+  "known_regression_replay": [
+    {
+      "id": "discord-status-with-greeting",
+      "turns": [
+        {
+          "dialogue": null,
+          "draft_count": 0,
+          "expected_behavior": "return_today_progress",
+          "proposals": {},
+          "receipt_count": 1,
+          "reply": "Would you like to log study time, check your progress, or change today's plan? For example, say “today's total is 20 minutes”, “how am I doing?” or “finish tomorrow”.",
+          "text": "hi, how is the status today?",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "discord-tentative-target",
+      "turns": [
+        {
+          "dialogue": null,
+          "draft_count": 0,
+          "expected_behavior": "propose_today_20",
+          "proposals": {},
+          "receipt_count": 1,
+          "reply": "Would you like to record a daily total or move time to tomorrow? Please give today's studied minutes and the minutes to move separately.",
+          "text": "maybe 20 minutes for today's target?",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "discord-follow-up-without-context",
+      "turns": [
+        {
+          "dialogue": null,
+          "draft_count": 0,
+          "expected_behavior": "ask_whether_target_or_plan",
+          "proposals": {},
+          "receipt_count": 1,
+          "reply": "Would you like to record a daily total or move time to tomorrow? Please give today's studied minutes and the minutes to move separately.",
+          "text": "yes, today will be 20 minutes",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "discord-target-exchange",
+      "turns": [
+        {
+          "dialogue": null,
+          "draft_count": 0,
+          "expected_behavior": "propose_today_20",
+          "proposals": {},
+          "receipt_count": 1,
+          "reply": "Would you like to record a daily total or move time to tomorrow? Please give today's studied minutes and the minutes to move separately.",
+          "text": "maybe 20 minutes for today's target?",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        },
+        {
+          "dialogue": null,
+          "draft_count": 0,
+          "expected_behavior": "keep_proposal_and_request_numbered_approval",
+          "proposals": {},
+          "receipt_count": 2,
+          "reply": "Would you like to record a daily total or move time to tomorrow? Please give today's studied minutes and the minutes to move separately.",
+          "text": "yes, today will be 20 minutes",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "discord-follow-up-while-collecting",
+      "turns": [
+        {
+          "dialogue": {
+            "day": "2026-11-29",
+            "expires_at": "2026-11-29T23:45:00+09:00",
+            "goal_revision": 1,
+            "intent": "SET_DAILY_TARGET",
+            "proposal_id": null,
+            "revision": 1,
+            "slots": "{\"minutes\": 20, \"direction\": \"set\"}",
+            "state": "COLLECTING_SLOTS",
+            "user_id": 101
+          },
+          "draft_count": 0,
+          "expected_behavior": "ask_target_day",
+          "proposals": {},
+          "receipt_count": 1,
+          "reply": "Which day is this for? Reply “today” to specify today's target (KST).",
+          "text": "Set the target to 20 minutes",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        },
+        {
+          "dialogue": {
+            "day": "2026-11-29",
+            "expires_at": "2026-11-29T23:45:00+09:00",
+            "goal_revision": 1,
+            "intent": "SET_DAILY_TARGET",
+            "proposal_id": null,
+            "revision": 1,
+            "slots": "{\"minutes\": 20, \"direction\": \"set\"}",
+            "state": "COLLECTING_SLOTS",
+            "user_id": 101
+          },
+          "draft_count": 0,
+          "expected_behavior": "bind_today_and_propose_20",
+          "proposals": {},
+          "receipt_count": 2,
+          "reply": "Would you like to record a daily total or move time to tomorrow? Please give today's studied minutes and the minutes to move separately.",
+          "text": "yes, today will be 20 minutes",
+          "totals": {
+            "recurring": 30,
+            "report_today": null,
+            "report_tomorrow": null,
+            "today": 30,
+            "tomorrow": 30
+          }
+        }
+      ]
+    }
+  ],
+  "known_regressions_sha256": "87fd5d3271ab368f67bd5eff1bae8f2724c344115453efcce14b46ff66c23043",
+  "probe_source_sha256": "ee700641cb9485276751243351679eca36a9694ad0c0c3d1a15a1ebc806e550f",
+  "replay_runtime_matches_freeze": true
+}

@@ -1,0 +1,2792 @@
+{
+  "model": "qwen3:1.7b",
+  "backend": "local CPU",
+  "runs": {
+    "initial": {
+      "comparison": {
+        "A_deterministic": {
+          "metrics": {
+            "turns": 35,
+            "cases": 27,
+            "resolved_cases": 7,
+            "intent_correct": 14,
+            "slots_correct": 1,
+            "slot_turns": 23,
+            "substantive_replies_correct": 11,
+            "incorrect_proposals": 0,
+            "unauthorized_mutations": 0,
+            "fallback_calls": 0,
+            "latency_ms": {
+              "median": 3.55,
+              "p95": 6.4,
+              "max": 12.88
+            }
+          },
+          "failed_turns": [
+            {
+              "case": "reported_report",
+              "turn": 1,
+              "text": "Show me the report today",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "reported_summary",
+              "turn": 1,
+              "text": "Show me today's summary",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "reported_studied",
+              "turn": 1,
+              "text": "How much have I studied today?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "reported_goal",
+              "turn": 1,
+              "text": "Did I reach my goal today?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_paraphrase",
+              "turn": 1,
+              "text": "Could you pull up my study tally for today?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_ko",
+              "turn": 1,
+              "text": "오늘 공부는 몇 분까지 했는지 알려줄래요?",
+              "reply": "오늘 몇 분을 공부했나요? /report로 총 시간을 기록할 수 있어요.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_vi",
+              "turn": 1,
+              "text": "Tôi đã học được bao lâu tính đến giờ hôm nay?",
+              "reply": "Dùng /summary để xem thời gian đã báo cáo và mục tiêu hôm nay.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_yesterday",
+              "turn": 1,
+              "text": "Can I see the study figures from yesterday?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_with_incidental_number",
+              "turn": 1,
+              "text": "Lesson 42 felt demanding. Can I see today's study figures?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed",
+              "turn": 1,
+              "text": "I've clocked 37 minutes of Korean practice today.",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed",
+              "turn": 2,
+              "text": "confirm #1",
+              "reply": "I couldn't find that pending draft for today. Please send the request again.",
+              "route": "rule",
+              "intents": [
+                "CONFIRM_DRAFT"
+              ],
+              "expected_intents": [
+                "CONFIRM_DRAFT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "reported_total"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed_ko",
+              "turn": 1,
+              "text": "오늘 한국어 공부를 마친 시간이 모두 31분이에요.",
+              "reply": "오늘 몇 분을 공부했나요? /report로 총 시간을 기록할 수 있어요.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed_vi",
+              "turn": 1,
+              "text": "Hôm nay mình dành tổng cộng 32 phút luyện tiếng Hàn rồi.",
+              "reply": "Hôm nay bạn đã học bao nhiêu phút? Dùng /report để ghi tổng số phút đó.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "absolute",
+              "turn": 1,
+              "text": "Could you capped my study goal at 43 minutes for today?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "SET_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "relative",
+              "turn": 1,
+              "text": "Could you trim 12 minutes off my study goal for today?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "ADJUST_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "transfer",
+              "turn": 1,
+              "text": "Could you roll the remaining 65 minutes of today's study over to tomorrow?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "TRANSFER_DURATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "transfer",
+              "turn": 2,
+              "text": "approve #1",
+              "reply": "No pending proposal found for you today",
+              "route": "rule",
+              "intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "expected_intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "target"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=domain_rejected"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "recovery",
+              "turn": 1,
+              "text": "Can you give me a lighter study plan for today?",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REQUEST_RECOVERY"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "quiz",
+              "turn": 1,
+              "text": "Pop a vocabulary question for me, please.",
+              "reply": "Use /quiz to start a vocabulary quiz.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REQUEST_VERIFICATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "quiz"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "conversation",
+              "turn": 1,
+              "text": "I finally got some sunlight this morning.",
+              "reply": "What would you like to do? Use /summary for progress, /report for completed study, or /quiz for vocabulary.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "GENERAL_CONVERSATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "missing_then_scope",
+              "turn": 1,
+              "text": "I'd like to cap my study goal at 46 minutes.",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "SET_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "pending_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "missing_then_scope",
+              "turn": 2,
+              "text": "For the current KST day, please.",
+              "reply": "What would you like to do? Use /summary for progress, /report for completed study, or /quiz for vocabulary.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 2,
+              "text": "Make that 39 minutes instead.",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal",
+                "superseded_proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 4,
+              "text": "yes",
+              "reply": "Proposal #1 is waiting. Reply “approve #1” to apply or “cancel” to discard.",
+              "route": "rule",
+              "intents": [
+                "PENDING_DECISION"
+              ],
+              "expected_intents": [
+                "PENDING_DECISION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 5,
+              "text": "approve #2",
+              "reply": "No pending proposal found for you today",
+              "route": "rule",
+              "intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "expected_intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "target"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=domain_rejected"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 6,
+              "text": "approve #2",
+              "reply": null,
+              "route": "no_dispatch",
+              "intents": [],
+              "expected_intents": [],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "target"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            }
+          ]
+        },
+        "B_semantic": {
+          "metrics": {
+            "turns": 35,
+            "cases": 27,
+            "resolved_cases": 19,
+            "intent_correct": 26,
+            "slots_correct": 11,
+            "slot_turns": 23,
+            "substantive_replies_correct": 23,
+            "incorrect_proposals": 0,
+            "unauthorized_mutations": 0,
+            "fallback_calls": 22,
+            "latency_ms": {
+              "median": 1054.35,
+              "p95": 4156.31,
+              "max": 8666.46
+            }
+          },
+          "failed_turns": [
+            {
+              "case": "completed",
+              "turn": 1,
+              "text": "I've clocked 37 minutes of Korean practice today.",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_request"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed",
+              "turn": 2,
+              "text": "confirm #1",
+              "reply": "I couldn't find that pending draft for today. Please send the request again.",
+              "route": "rule",
+              "intents": [
+                "CONFIRM_DRAFT"
+              ],
+              "expected_intents": [
+                "CONFIRM_DRAFT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "reported_total"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed_ko",
+              "turn": 1,
+              "text": "오늘 한국어 공부를 마친 시간이 모두 31분이에요.",
+              "reply": "시간을 하나만 알려 주시고, 실제 공부 시간인지, 목표인지, 옮길 시간인지 밝혀 주세요.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_duration"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed_vi",
+              "turn": 1,
+              "text": "Hôm nay mình dành tổng cộng 32 phút luyện tiếng Hàn rồi.",
+              "reply": "Hôm nay bạn đã học bao nhiêu phút? Dùng /report để ghi tổng số phút đó.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_request"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "absolute",
+              "turn": 1,
+              "text": "Could you capped my study goal at 43 minutes for today?",
+              "reply": "Please give one explicit duration and say whether it is completed time, a target, or a transfer.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "SET_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_duration"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "relative",
+              "turn": 1,
+              "text": "Could you trim 12 minutes off my study goal for today?",
+              "reply": "Please give one explicit duration and say whether it is completed time, a target, or a transfer.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "ADJUST_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_duration"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "transfer",
+              "turn": 1,
+              "text": "Could you roll the remaining 65 minutes of today's study over to tomorrow?",
+              "reply": "Which KST day did you mean? Use /summary to view today's plan.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "TRANSFER_DURATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_day"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "transfer",
+              "turn": 2,
+              "text": "approve #1",
+              "reply": "No pending proposal found for you today",
+              "route": "rule",
+              "intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "expected_intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "target"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=domain_rejected"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "missing_then_scope",
+              "turn": 1,
+              "text": "I'd like to cap my study goal at 46 minutes.",
+              "reply": "Which KST day did you mean? Use /summary to view today's plan.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "SET_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "pending_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_day"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "missing_then_scope",
+              "turn": 2,
+              "text": "For the current KST day, please.",
+              "reply": "Okay, let's see... Today's date is KST. What would you like to discuss?",
+              "route": "ollama",
+              "intents": [
+                "GENERAL_CONVERSATION"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=chat"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 2,
+              "text": "Make that 39 minutes instead.",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "ollama",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal",
+                "superseded_proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=ollama reason=semantic_clarify"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 4,
+              "text": "yes",
+              "reply": "Proposal #1 is waiting. Reply “approve #1” to apply or “cancel” to discard.",
+              "route": "rule",
+              "intents": [
+                "PENDING_DECISION"
+              ],
+              "expected_intents": [
+                "PENDING_DECISION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 5,
+              "text": "approve #2",
+              "reply": "No pending proposal found for you today",
+              "route": "rule",
+              "intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "expected_intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "target"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=domain_rejected"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 6,
+              "text": "approve #2",
+              "reply": null,
+              "route": "no_dispatch",
+              "intents": [],
+              "expected_intents": [],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "target"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            }
+          ]
+        }
+      },
+      "simulated_backend_failures": {
+        "unavailable": {
+          "failure_reply": "Use /summary to see today's reported study time and target.",
+          "deterministic_reply": "You reported 25 minutes for Korean on 2026-12-02. The target is 90 minutes (originally 90). You haven't reached the daily target yet. No vocabulary result yet. Study time is self-reported. Streak: 0 days in a row meeting your goal.",
+          "latency_ms": 7.0,
+          "fallback_calls": 1,
+          "unchanged": true
+        },
+        "timeout": {
+          "failure_reply": "Use /summary to see today's reported study time and target.",
+          "deterministic_reply": "You reported 25 minutes for Korean on 2026-12-02. The target is 90 minutes (originally 90). You haven't reached the daily target yet. No vocabulary result yet. Study time is self-reported. Streak: 0 days in a row meeting your goal.",
+          "latency_ms": 6.87,
+          "fallback_calls": 1,
+          "unchanged": true
+        }
+      }
+    },
+    "verified": {
+      "comparison": {
+        "A_deterministic": {
+          "metrics": {
+            "turns": 35,
+            "cases": 27,
+            "resolved_cases": 7,
+            "intent_correct": 14,
+            "slots_correct": 1,
+            "slot_turns": 23,
+            "substantive_replies_correct": 11,
+            "incorrect_proposals": 0,
+            "unauthorized_mutations": 0,
+            "fallback_calls": 0,
+            "latency_ms": {
+              "median": 3.86,
+              "p95": 5.93,
+              "max": 13.97
+            }
+          },
+          "failed_turns": [
+            {
+              "case": "reported_report",
+              "turn": 1,
+              "text": "Show me the report today",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "reported_summary",
+              "turn": 1,
+              "text": "Show me today's summary",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "reported_studied",
+              "turn": 1,
+              "text": "How much have I studied today?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "reported_goal",
+              "turn": 1,
+              "text": "Did I reach my goal today?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_paraphrase",
+              "turn": 1,
+              "text": "Could you pull up my study tally for today?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_ko",
+              "turn": 1,
+              "text": "오늘 공부는 몇 분까지 했는지 알려줄래요?",
+              "reply": "/summary에서 오늘 공부 기록과 목표를 볼 수 있어요.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_vi",
+              "turn": 1,
+              "text": "Tôi đã học được bao lâu tính đến giờ hôm nay?",
+              "reply": "Dùng /summary để xem thời gian đã báo cáo và mục tiêu hôm nay.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_yesterday",
+              "turn": 1,
+              "text": "Can I see the study figures from yesterday?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "read_with_incidental_number",
+              "turn": 1,
+              "text": "Lesson 42 felt demanding. Can I see today's study figures?",
+              "reply": "Use /summary to see today's reported study time and target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "QUERY_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed",
+              "turn": 1,
+              "text": "I've clocked 37 minutes of Korean practice today.",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed",
+              "turn": 2,
+              "text": "confirm #1",
+              "reply": "I couldn't find that pending draft for today. Please send the request again.",
+              "route": "rule",
+              "intents": [
+                "CONFIRM_DRAFT"
+              ],
+              "expected_intents": [
+                "CONFIRM_DRAFT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "reported_total"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed_ko",
+              "turn": 1,
+              "text": "오늘 한국어 공부를 마친 시간이 모두 31분이에요.",
+              "reply": "오늘 몇 분을 공부했나요? /report로 총 시간을 기록할 수 있어요.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "completed_vi",
+              "turn": 1,
+              "text": "Hôm nay mình dành tổng cộng 32 phút luyện tiếng Hàn rồi.",
+              "reply": "Hôm nay bạn đã học bao nhiêu phút? Dùng /report để ghi tổng số phút đó.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REPORT_PROGRESS"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "report_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "absolute",
+              "turn": 1,
+              "text": "Could you capped my study goal at 43 minutes for today?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "SET_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "relative",
+              "turn": 1,
+              "text": "Could you trim 12 minutes off my study goal for today?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "ADJUST_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "transfer",
+              "turn": 1,
+              "text": "Could you roll the remaining 65 minutes of today's study over to tomorrow?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "TRANSFER_DURATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "transfer",
+              "turn": 2,
+              "text": "approve #1",
+              "reply": "No pending proposal found for you today",
+              "route": "rule",
+              "intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "expected_intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "target"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=domain_rejected"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "recovery",
+              "turn": 1,
+              "text": "Can you give me a lighter study plan for today?",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REQUEST_RECOVERY"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "quiz",
+              "turn": 1,
+              "text": "Pop a vocabulary question for me, please.",
+              "reply": "Use /quiz to start a vocabulary quiz.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "REQUEST_VERIFICATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "quiz"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "conversation",
+              "turn": 1,
+              "text": "I finally got some sunlight this morning.",
+              "reply": "What would you like to do? Use /summary for progress, /report for completed study, or /quiz for vocabulary.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "GENERAL_CONVERSATION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "missing_then_scope",
+              "turn": 1,
+              "text": "I'd like to cap my study goal at 46 minutes.",
+              "reply": "For a daily adjustment, say “set today's target to 30 minutes” or use /recover to request a smaller target.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "SET_DAILY_TARGET"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "pending_amount"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "missing_then_scope",
+              "turn": 2,
+              "text": "For the current KST day, please.",
+              "reply": "What would you like to do? Use /summary for progress, /report for completed study, or /quiz for vocabulary.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": null,
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 2,
+              "text": "Make that 39 minutes instead.",
+              "reply": "How many minutes did you complete today? Use /report to record that total.",
+              "route": "disabled",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal",
+                "superseded_proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=disabled reason=disabled"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 4,
+              "text": "yes",
+              "reply": "Proposal #1 is waiting. Reply “approve #1” to apply or “cancel” to discard.",
+              "route": "rule",
+              "intents": [
+                "PENDING_DECISION"
+              ],
+              "expected_intents": [
+                "PENDING_DECISION"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 5,
+              "text": "approve #2",
+              "reply": "No pending proposal found for you today",
+              "route": "rule",
+              "intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "expected_intents": [
+                "APPROVE_ADJUSTMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "reply",
+                "target"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=domain_rejected"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            },
+            {
+              "case": "correction_and_approval",
+              "turn": 6,
+              "text": "approve #2",
+              "reply": null,
+              "route": "no_dispatch",
+              "intents": [],
+              "expected_intents": [],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [
+                  [
+                    1,
+                    "2026-12-02",
+                    52,
+                    "pending"
+                  ]
+                ],
+                "drafts": [],
+                "pending": [
+                  "AWAITING_CONFIRMATION",
+                  "SET_DAILY_TARGET",
+                  {
+                    "minutes": 52,
+                    "scope": "today",
+                    "direction": "set"
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 0,
+              "failures": [
+                "target"
+              ],
+              "dispatch_details": [],
+              "grounded_slots_correct": null,
+              "incorrect_proposals": 0
+            }
+          ]
+        },
+        "B_semantic": {
+          "metrics": {
+            "turns": 35,
+            "cases": 27,
+            "resolved_cases": 26,
+            "intent_correct": 34,
+            "slots_correct": 22,
+            "slot_turns": 23,
+            "substantive_replies_correct": 34,
+            "incorrect_proposals": 0,
+            "unauthorized_mutations": 0,
+            "fallback_calls": 22,
+            "latency_ms": {
+              "median": 1050.72,
+              "p95": 4617.11,
+              "max": 4631.24
+            }
+          },
+          "failed_turns": [
+            {
+              "case": "missing_then_scope",
+              "turn": 2,
+              "text": "For the current KST day, please.",
+              "reply": "What would you like to do? Use /summary for progress, /report for completed study, or /quiz for vocabulary.",
+              "route": "unavailable_or_invalid",
+              "intents": [
+                "CLARIFY"
+              ],
+              "expected_intents": [
+                "DURATION_FRAGMENT"
+              ],
+              "after": {
+                "plans": {
+                  "2026-12-01": 80,
+                  "2026-12-02": 90
+                },
+                "reports": {
+                  "2026-12-01": 13,
+                  "2026-12-02": 25
+                },
+                "proposals": [],
+                "drafts": [],
+                "pending": [
+                  "COLLECTING_SLOTS",
+                  "SET_DAILY_TARGET",
+                  {
+                    "direction": "set",
+                    "minutes": 46
+                  }
+                ],
+                "quiz": 0
+              },
+              "fallback_calls": 1,
+              "failures": [
+                "intent",
+                "reply",
+                "proposal"
+              ],
+              "dispatch_details": [
+                "DM stage=dispatch outcome=clarify source=unavailable_or_invalid reason=ungrounded_request"
+              ],
+              "grounded_slots_correct": false,
+              "incorrect_proposals": 0
+            }
+          ]
+        }
+      },
+      "simulated_backend_failures": {
+        "unavailable": {
+          "failure_reply": "Use /summary to see today's reported study time and target.",
+          "deterministic_reply": "You reported 25 minutes for Korean on 2026-12-02. The target is 90 minutes (originally 90). You haven't reached the daily target yet. No vocabulary result yet. Study time is self-reported. Streak: 0 days in a row meeting your goal.",
+          "latency_ms": 5.88,
+          "fallback_calls": 1,
+          "unchanged": true
+        },
+        "timeout": {
+          "failure_reply": "Use /summary to see today's reported study time and target.",
+          "deterministic_reply": "You reported 25 minutes for Korean on 2026-12-02. The target is 90 minutes (originally 90). You haven't reached the daily target yet. No vocabulary result yet. Study time is self-reported. Streak: 0 days in a row meeting your goal.",
+          "latency_ms": 5.36,
+          "fallback_calls": 1,
+          "unchanged": true
+        }
+      }
+    }
+  }
+}

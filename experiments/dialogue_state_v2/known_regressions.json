@@ -1,0 +1,39 @@
+{
+  "status": "known_regression_only",
+  "source": "Three Discord messages provided in the DST.2 brief. Original state, replies, and backend configuration were not supplied.",
+  "initial_state": {"day": "2026-11-29", "target_minutes": 30, "reported_minutes": null},
+  "cases": [
+    {
+      "id": "discord-status-with-greeting",
+      "turns": [
+        {"text": "hi, how is the status today?", "expected_behavior": "return_today_progress"}
+      ]
+    },
+    {
+      "id": "discord-tentative-target",
+      "turns": [
+        {"text": "maybe 20 minutes for today's target?", "expected_behavior": "propose_today_20"}
+      ]
+    },
+    {
+      "id": "discord-follow-up-without-context",
+      "turns": [
+        {"text": "yes, today will be 20 minutes", "expected_behavior": "ask_whether_target_or_plan"}
+      ]
+    },
+    {
+      "id": "discord-target-exchange",
+      "turns": [
+        {"text": "maybe 20 minutes for today's target?", "expected_behavior": "propose_today_20"},
+        {"text": "yes, today will be 20 minutes", "expected_behavior": "keep_proposal_and_request_numbered_approval"}
+      ]
+    },
+    {
+      "id": "discord-follow-up-while-collecting",
+      "turns": [
+        {"text": "Set the target to 20 minutes", "expected_behavior": "ask_target_day"},
+        {"text": "yes, today will be 20 minutes", "expected_behavior": "bind_today_and_propose_20"}
+      ]
+    }
+  ]
+}

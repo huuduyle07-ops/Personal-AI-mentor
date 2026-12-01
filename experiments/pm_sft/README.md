@@ -4,25 +4,24 @@ This Windows CUDA experiment tests whether completion-only supervised fine-tunin
 
 ## Reproduce
 
-Run from the repository root in PowerShell. The isolated environment uses Python 3.12.10 and the exact package versions in [requirements.txt](requirements.txt). It needs the pinned TinyLlama model in the Hugging Face cache and an NVIDIA GPU with a driver compatible with the PyTorch CUDA 13.2 build.
+Run from the repository root in PowerShell with the shared CUDA environment. You need the pinned TinyLlama model in the Hugging Face cache and an NVIDIA GPU with a driver compatible with the PyTorch CUDA 13.2 build. [Shared environment setup](../README.md)
 
 ```powershell
 $pmDir = 'experiments/pm_sft'
 $pmArtifacts = "$pmDir/artifacts"
-$pmPython = "$pmDir/.venv/Scripts/python.exe"
+$pmPython = '.venv/Scripts/python.exe'
 $pmRun = "$pmArtifacts/reproduction"
 $pmDataset = "$pmRun/dataset"
 $pmBaseline = "$pmRun/baseline.json"
 $env:UV_CACHE_DIR = Join-Path (Get-Location) '.uv-cache'
 $env:PYTHONUTF8 = '1'
-uv venv "$pmDir/.venv" --python 3.12.10
-uv pip install --python $pmPython --extra-index-url https://download.pytorch.org/whl/cu132 --index-strategy unsafe-best-match -r "$pmDir/requirements.txt"
+uv sync --locked --extra notebooks --extra experiments --extra cuda
 ```
 
 If the pinned model is absent, populate the cache before setting offline mode. The base model is Apache 2.0. [Pinned TinyLlama revision](https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0/tree/fe8a4ea1ffedaf415f4da2f062534de366a451e6)
 
 ```powershell
-& "$pmDir/.venv/Scripts/hf.exe" download TinyLlama/TinyLlama-1.1B-Chat-v1.0 --revision fe8a4ea1ffedaf415f4da2f062534de366a451e6
+& '.venv/Scripts/hf.exe' download TinyLlama/TinyLlama-1.1B-Chat-v1.0 --revision fe8a4ea1ffedaf415f4da2f062534de366a451e6
 $env:HF_HUB_OFFLINE = '1'
 ```
 
@@ -45,7 +44,7 @@ The optional comparator uses the same validation utterances, system instructions
 & $pmPython -m experiments.pm_sft.evaluate ollama --dataset $pmDataset --ollama-model qwen3.5:4b --output "$pmRun/ollama.json"
 ```
 
-Run the ordinary CPU test suite with `.venv\Scripts\python.exe -m pytest -q`. The native-tokenizer test skips without Transformers or the pinned cache. To cover it in the experiment interpreter, run `uv pip install --python $pmPython pytest==9.2.0` and then `& $pmPython -m pytest -q experiments/pm_sft`. None of the unit tests train a model.
+Run `& $pmPython -m pytest -q experiments/pm_sft` to test the experiment in the shared interpreter. The native-tokenizer test needs Transformers and the pinned cache. The tests use fixtures and do not train a model.
 
 ## Protocol
 

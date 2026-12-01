@@ -16,7 +16,7 @@ Run date November 24, 2026 (KST). The hypothesis was that completion-only QLoRA 
 | LoRA | 1,126,400 trainable parameters, rank 8, alpha 16, dropout 0.05, q_proj and v_proj |
 | Optimization | AdamW8bit at 0.0002, FP16 autocast, FP32 adapter parameters, non-reentrant gradient checkpointing, one example per microbatch, eight microbatches per optimizer step |
 
-There are 96 train, 18 validation and 30 holdout examples, balanced across languages. Train includes 78 originally authored cases and 18 aligned MASSIVE cases. Validation and holdout use authored PM scenarios exclusively. NVIDIA persona categories informed fictional situations. See [source attribution, mappings and review coverage](DATASET_AUDIT.md) and [the pinned environment](requirements.txt).
+There are 96 train, 18 validation and 30 holdout examples, balanced across languages. Train includes 78 originally authored cases and 18 aligned MASSIVE cases. Validation and holdout use authored PM scenarios exclusively. NVIDIA persona categories informed fictional situations. See [source attribution, mappings and review coverage](DATASET_AUDIT.md) and [the current environment setup](../README.md).
 
 The final run used [the local sealed manifest](artifacts/dataset-sealed/manifest.json). The holdout SHA-256 is `6977c1b5a4d5242488ee2a74e1880aabb4bc3c9bc87bda99fd1701a124611168` and the prompt/evaluation protocol SHA-256 is `784ca30602d0ca04be698e1cf0cd956ad28a8e3504c54808755a5a52bef50ff4`. Two preflight prompt versions exceeded the 256-token budget. The final compact prompt and shortened training and validation utterances fit at 252 and 237 tokens respectively. The content hash for the holdout stayed identical during those revisions.
 

@@ -82,6 +82,54 @@ def normalized(text):
     return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("’", "'").split())
 
 
+EN_GREETING = r"(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: pm| there)?"
+GREETINGS = rf"{EN_GREETING}|xin chào|chào bạn|안녕(?:하세요)?"
+THANKS = r"thanks|thank you|cảm ơn|고마워|감사합니다"
+GREETING_PREFIX = re.compile(rf"^{EN_GREETING}(?:[,!.:]\s*|\s+)(?=\S)")
+TURN_PREFIX = re.compile(r"^(?:yes|yep|yeah|yup|ok|okay|well|alright|all right|hmm|um)"
+                         r"(?:[,!:]\s*|\s+)(?=\S)")
+CONTROL_PREFIX = re.compile(r"(?:answer|trả lời|정답|(?:i )?approve|reject|confirm|discard|승인|거절|확인|취소|"
+                            r"phê duyệt|đồng ý|từ chối|xác nhận|hủy)\s+#?[0-9]")
+
+
+def request_body(words):
+    """Offer a request grammar variant. Controls must use the original words."""
+    words = GREETING_PREFIX.sub("", words, count=1)
+    return TURN_PREFIX.sub("", words, count=1)
+
+
+READ_PREFACE = re.compile(
+    r"^(?:(?:sure|certainly|of course|right)(?:[,!:]\s*|\s+))?"
+    r"(?:(?:(?:but )?first|before (?:that|we continue)|by the way)(?:[,!:]\s*|\s+))?"
+    r"(?:please(?:[,!:]\s*|\s+))?"
+)
+READ_NOUN = r"(?:study )?(?:summary|report|progress(?: update)?|status|overview|tally|figures)"
+READ_QUERIES = tuple(map(re.compile, (
+    rf"(?:what(?:'s| is) |(?:(?:can|could|would|will) you |(?:can|may|could) i )?(?:please,? )?"
+    rf"(?:show(?: me)?|give me|get(?: me)?|pull up|check|view|see|display|review|tell me|share(?: with me)?) )"
+    rf"(?:(?:my|a|the) )?(?:(?P<early>today|yesterday)'s )?{READ_NOUN}"
+    rf"(?: (?:for |from )?(?P<late>today|yesterday))?(?:,? please)?",
+    rf"(?P<early>today|yesterday)'s {READ_NOUN}",
+    r"(?:how (?:much|long) (?:have i studied|did i study)|did i (?:reach|meet|hit) (?:my|the) (?:goal|target))"
+    r"(?: (?P<late>today|yesterday))?",
+    r"(?:(?P<early>오늘|어제)(?:의)?\s*)?(?:공부\s*)?(?:요약|진도|현황)(?:를|을|은|는)?"
+    r"\s*(?:보여|알려)\s*(?:줘(?:요)?|주세요)",
+    r"(?:bạn (?:có thể )?)?(?:cho (?:tôi|mình) xem|xem|gửi (?:tôi|mình)) "
+    r"(?:bản )?(?:tổng kết|tóm tắt|báo cáo|tiến độ)(?: (?P<late>hôm nay|hôm qua))?(?: nhé| được không)?",
+)))
+
+
+def progress_query(words):
+    """Accept a read-only request only when the entire remaining message matches."""
+    request = READ_PREFACE.sub("", words, count=1).strip(" .!?。？！")
+    for pattern in READ_QUERIES:
+        if match := pattern.fullmatch(request):
+            days = {day for day in match.groupdict().values() if day is not None}
+            if len(days) > 1:
+                return action(CLARIFY)
+            return action(QUERY, day="yesterday" if days & {"yesterday", "hôm qua", "어제"} else "today")
+
+
 def check_report_evidence(actions, text):
     """Numeric slots must agree with the stated duration before a draft is shown."""
     if actions == [action(CLARIFY)]:
@@ -132,7 +180,7 @@ BARE = {
     APPROVE: {"approve", "approve it", "i approve", "đồng ý", "phê duyệt", "승인", "승인할게요", "승인해요"},
     REJECT: {"reject", "reject it", "i reject", "từ chối", "거절", "거절할게요"},
     "CONFIRM_DRAFT": {"confirm", "confirm it", "save it", "xác nhận", "확인"},
-    "DISCARD_DRAFT": {"discard", "discard it", "cancel", "hủy", "취소"},
+    "DISCARD_DRAFT": {"discard", "discard it", "cancel", "never mind", "forget it", "hủy", "thôi bỏ đi", "취소", "그만할래요"},
 }
 
 
@@ -155,7 +203,7 @@ def control(text):
         (APPROVE, "approve|i approve|đồng ý|phê duyệt|승인"),
         (REJECT, "reject|i reject|từ chối|거절"),
         ("CONFIRM_DRAFT", "confirm|i confirm|xác nhận|확인"),
-        ("DISCARD_DRAFT", "discard|hủy|취소"),
+        ("DISCARD_DRAFT", "discard|cancel|hủy|취소"),
     ):
         match = re.fullmatch(rf"(?:{verbs})\s+(?:proposal\s+)?#?([1-9][0-9]{{0,17}})[.!]?", text)
         if match:
@@ -205,10 +253,13 @@ PHRASES = (
     (r"(?:can i (?:have|try) |i (?:want|need) )?a smaller (?:target|goal)(?: today)?|"
      r"giảm mục tiêu hôm nay|오늘 목표를 줄이고 싶어요", RECOVER, {"when": "today"}),
     (r"(?:how (?:am i doing|much did i study)|(?:show |what(?:'s| is) )?(?:today's |my )?progress)(?: today)?|"
+     r"how(?: is|'s) (?:the |my )?status today|"
+     r"(?:(?:(?:can|could|would) you )?(?:please )?show (?:me )?|what(?: is|'s) )"
+     r"(?:today's (?:study )?(?:status|progress)|(?:my |the )?(?:study )?status today)(?: please)?|"
      r"tiến độ(?: hôm nay)?(?: của tôi)?|오늘(?:의)? 진도(?:는| 어때| 알려줘)?", QUERY, {"day": "today"}),
     (r"how much did i study yesterday|yesterday's progress|tiến độ hôm qua|어제 진도(?:는)?", QUERY, {"day": "yesterday"}),
     (r"quiz me|test my (?:vocabulary|learning)|kiểm tra từ vựng|퀴즈(?: 내줘| 주세요)?", QUIZ, {}),
-    (r"hello|hi|thanks|thank you|xin chào|cảm ơn|안녕(?:하세요)?|고마워|감사합니다", CHAT, {}),
+    (rf"{GREETINGS}|{THANKS}", CHAT, {}),
 )
 
 MOVE_PATTERNS = (
@@ -241,9 +292,17 @@ def rule_actions(text):
     decision = control(text)
     if decision:
         return [decision]
-    if re.match(r"(?:answer|trả lời|정답|approve|reject|confirm|discard|승인|거절|확인|취소|"
-                r"phê duyệt|đồng ý|từ chối|xác nhận|hủy)\s+#?[0-9]", text):
+    body = request_body(text)
+    if CONTROL_PREFIX.match(text) or CONTROL_PREFIX.match(body):
         return [action(CLARIFY)]
+    if query := progress_query(body):
+        return [query]
+    if body != text:
+        if control(body):
+            return [action(CLARIFY)]
+        request = clause_action(body.strip(".!? "))
+        if request and request["intent"] in {QUERY, QUIZ}:
+            return [request]
     # Question forms never become activity reports or approvals.
     question = "?" in text
     actions = []
@@ -252,7 +311,7 @@ def rule_actions(text):
         if item is None:
             return None
         actions.append(item)
-    if question and any(a["intent"] not in {QUERY, RECOVER, QUIZ} for a in actions):
+    if question and actions != [action(CHAT)] and any(a["intent"] not in {QUERY, RECOVER, QUIZ} for a in actions):
         return [action(CLARIFY)]
     try:
         return validate({"actions": actions})

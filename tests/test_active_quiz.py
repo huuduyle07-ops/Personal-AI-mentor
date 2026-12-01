@@ -185,8 +185,8 @@ def test_no_pairs_means_no_extra_lines(store, seen):
 # ---- isolation from the recognition history and personalization -----------------------------
 
 def test_personalize_module_is_unchanged():
-    assert hashlib.sha256((ROOT / "personalize.py").read_bytes()).hexdigest() == \
-        "c084bdad7617703a79a613f35cef936319ed44a09501444220ec8481c4446107"
+    source = (ROOT / "personalize.py").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(source).hexdigest() == "c084bdad7617703a79a613f35cef936319ed44a09501444220ec8481c4446107"
 
 
 def test_active_quizzes_never_reach_recall_events_or_scheduling(store):

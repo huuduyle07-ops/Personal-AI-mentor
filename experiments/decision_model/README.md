@@ -2,26 +2,26 @@
 
 An isolated, synthetic **shadow-mode probability benchmark**, not an action policy. It asks whether a one-layer LSTM improves future outcome prediction over historical rates and logistic regression with strong historical summaries. It does not import production modules, read SQLite or Discord records, send messages, change goals/schedules, trigger recovery, or modify approvals. No Mamba dependency, Mamba training, OPD, GRPO or RLHF is included.
 
-## Reproduce in the isolated CPU environment
+## Reproduce in the shared CPU environment
 
 From the repository root, with Python 3.11.9 and uv:
 
 ```powershell
-uv sync --project experiments/decision_model --locked
-uv run --project experiments/decision_model --locked python -m experiments.decision_model.prepare
-uv run --project experiments/decision_model --locked python -m experiments.decision_model.train
-uv run --project experiments/decision_model --locked python -m experiments.decision_model.evaluate
-uv run --project experiments/decision_model --locked python -m pytest experiments/decision_model/test_benchmark.py -q
+uv sync --locked --extra notebooks --extra experiments --extra cpu
+uv run --locked --extra experiments --extra cpu python -m experiments.decision_model.prepare
+uv run --locked --extra experiments --extra cpu python -m experiments.decision_model.train
+uv run --locked --extra experiments --extra cpu python -m experiments.decision_model.evaluate
+uv run --locked --extra experiments --extra cpu python -m pytest experiments/decision_model -q
 ```
 
-The experiment has its own `pyproject.toml`, `uv.lock` and `.venv`. PyTorch comes from the explicit CPU wheel index; root dependencies and lockfile are unchanged. Add `--cache-dir .uv-cache` immediately after `uv` for a workspace-local cache. Once dependencies are installed, add `--offline` after `--locked` for offline runs. All default data/models/evaluation outputs go under ignored `experiments/decision_model/artifacts/`.
+Open the notebooks with the repository’s `.venv`. Add `--cache-dir .uv-cache` immediately after `uv` for a workspace-local cache. Once dependencies are installed, add `--offline` after `--locked` for offline runs. All default data, model, and evaluation outputs go under ignored `experiments/decision_model/artifacts/`. [Shared environment setup](../README.md)
 
-Preparation refuses to overwrite a sealed manifest. Training refuses to overwrite a completed selection. Evaluation opens test once and writes `test_opened.json`; `--replay` permits an unchanged-model reproduction with matching hashes. For a clean repeat, pass new directories to `prepare --output`, `train --data ... --output ...`, and `evaluate --data ... --models ... --output ...`. Do not retune from test results and present the same set as unseen afterward.
+Preparation refuses to overwrite a sealed manifest. Training refuses to overwrite a completed selection. Evaluation opens test once and writes `test_opened.json`. Use `--replay` with matching model and source hashes. For selections sealed before the notebook migration, use the original checkout. For a clean repeat, pass new directories to `prepare --output`, `train --data ... --output ...`, and `evaluate --data ... --models ... --output ...`. Do not retune from test results and present the same set as unseen afterward.
 
 The original application and router tests use the root environment:
 
 ```powershell
-uv run --locked --extra research python -m pytest tests experiments/router/test_audit.py -q
+uv run --locked --extra research python -m pytest tests experiments/router -q
 ```
 
 ## Targets, observation time and provenance
@@ -78,13 +78,13 @@ Files:
 
 | File | Purpose |
 |---|---|
-| `simulator.py`, `data.py`, `prepare.py` | Chronological generation, independent RNGs, grouped splitting, sealing |
-| `features.py` | Mask/provenance-aware encoder, strong summaries, ablations and missingness tests |
-| `models.py` | Statistical estimates, logistic heads, shared/separate LSTM and future protocol |
-| `train.py` | Train/validation-only model/checkpoint selection and source/artifact hashes |
-| `metrics.py`, `evaluate.py` | Conditional metrics, calibration, robustness, paired analysis, timing/RSS |
-| `test_benchmark.py` | Temporal cutoff, grouping, masking, controls, sealing and round-trip tests |
-| `config.json`, `pyproject.toml`, `uv.lock` | Frozen protocol and isolated dependencies |
+| `simulator.ipynb`, `data.ipynb`, `prepare.ipynb` | Chronological generation, independent RNGs, grouped splitting, sealing |
+| `features.ipynb` | Mask/provenance-aware encoder, strong summaries, ablations and missingness tests |
+| `models.ipynb` | Statistical estimates, logistic heads, shared/separate LSTM and future protocol |
+| `train.ipynb` | Train/validation-only model/checkpoint selection and source/artifact hashes |
+| `metrics.ipynb`, `evaluate.ipynb` | Conditional metrics, calibration, robustness, paired analysis, timing/RSS |
+| `test_benchmark.ipynb` | Temporal cutoff, grouping, masking, controls, sealing and round-trip tests |
+| `config.json` | Frozen protocol |
 
 Generated artifacts include `manifest.json` and synthetic JSONL, encoder state, trusted-local joblib and PyTorch checkpoints, protocol/selection hashes, test opening marker, full evaluation JSON and report. Never load arbitrary external joblib files. PyTorch checkpoints load with `weights_only=True` and matching artifact hashes.
 

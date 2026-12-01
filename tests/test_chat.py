@@ -95,7 +95,7 @@ def test_quiz_accepts_natural_answers(local):
 def test_known_requests_still_work_while_a_quiz_waits(local):
     say(local, "/setgoal Korean 30", "/report 30", "quiz me")
     assert "You reported 30 minutes" in say(local, "how am I doing?")[0]
-    assert "Would you like" in say(local, "hello")[0]
+    assert say(local, "Hey!")[0].startswith("Hi!")
     assert say(local, "water")[0].startswith("Correct!")
 
 

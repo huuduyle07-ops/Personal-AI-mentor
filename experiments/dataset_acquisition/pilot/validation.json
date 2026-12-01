@@ -1,0 +1,23 @@
+{
+  "version": "phase2b-pilot-v1",
+  "dataset_sha256": "1ea40b1f9da13681b9f9bd266d9f804b3c527fed59996375de8ab64e6e71ee77",
+  "rows": 60,
+  "families": 20,
+  "languages": {
+    "en": 20,
+    "vi": 20,
+    "ko": 20
+  },
+  "origins": {
+    "human_authored": 15,
+    "synthetic": 45,
+    "human_conversation_derived": 0
+  },
+  "historical_reference_rows_screened": 102,
+  "training_ready": 0,
+  "duplicates": {
+    "exact": [],
+    "near": [],
+    "near_threshold": 0.85
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "frozen_kst": "2026-11-27T18:39:10.769941+09:00",
+  "provenance": {
+    "configuration": "9c7c0ef741b41192671e8f47440d5e3d4ee6a57cfcf7d907f89f4f3c47239094",
+    "stage_prompts_schema": "ea8a3119206c08fab5a90f6f5f3ad95f5848a4d206625290f16feecf03c52cb4",
+    "development_reference": "558b703cddd5858794ff72649f672912c17d71b40cf25b187079cd3b02b66775",
+    "fresh_reference": "4d58696a86c37fc16a6d1906ad24179c606411f5eb63b4dfe95dff7164385af2",
+    "source": {
+      "pm_sft/contract.py": "c722f092617f15ab5c5695f98452de81ed1f935b444b2f52d5d8b3281476265a",
+      "teacher_decomposition/__init__.py": "18a48e2eaa6934fc4ca4584526cb588b1e6139a0db15fb011bb129f4fa10144d",
+      "teacher_decomposition/evaluate.py": "1bb97b232640ab8087b3bebff1aaea081716f836bfbec37f35b0800c0f911498",
+      "teacher_decomposition/hybrid.py": "62dcde0c9e8a1f94c6a52e8117f4a30d3f5a1df3ff608bf3af9b7fecc73dd4b2",
+      "teacher_decomposition/prompts.py": "5ae421c2fa0583890572747450a691af513297143b917e677179126be718169a",
+      "teacher_decomposition/references.py": "37a8af31127cade907977e169160e5cf36c2410fc00927a4392d54b72749efe4",
+      "teacher_decomposition/run.py": "7cbcd242d9908aaca3175cd3a5a743fc2317080a5fd0a1bbc66e64d7f788c5ac",
+      "teacher_decomposition/variants.py": "907d809cae5afa13ca28210ea59dbf706ea6515392e6b82a1e84615277a9b9fc",
+      "teacher_qualification/annotation.py": "7e10bdf78caa0fe3cc553f3f35afadb948d8c2ca6e55e858b493c8649dc4e9eb",
+      "teacher_qualification/evaluate.py": "df2b880fe57a045c4660fec9fcd55dd7f662bffa6252dd67e20a80ed044e5ef1",
+      "teacher_qualification/ollama.py": "1222f62ef7686ee418e733d9c217c9a274163bcd4e54a9ab354138cf5c114627",
+      "teacher_qualification/resources.py": "e1b69ac082ecb1d62c37ca2b302d3cfd6aabb992499c25a0d66f9c100a8d3430",
+      "teacher_qualification/run.py": "ec0b42babf14f2b76759731a060fef698d86b70a73b9f98c42e3aee458242a85"
+    }
+  }
+}

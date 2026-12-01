@@ -1,6 +1,6 @@
 # Personal Accountability AI
 
-[English](README.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md)
+[English](README.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | [Bahasa Indonesia](README.id.md)
 
 2026 SOL-AIM 프로젝트 경진대회를 위한, 로컬 처리를 우선하는 Discord 목표 실천 도우미입니다. 최종 제출 기한은 2026년 12월 2일입니다. 설정된 Discord 사용자 한 명의 매일 반복되는 목표 하나를 관리하며, 사용자가 신청한 경우 한국 표준시(KST)에 맞춰 진행 상황을 확인하는 DM을 보냅니다. 사용자가 보고한 학습 시간과 퀴즈로 확인한 학습 내용을 구분하고, 목표 조정은 사용자의 승인을 받은 뒤 적용합니다.
 
@@ -42,6 +42,10 @@ uv --cache-dir .uv-cache run python bot.py
 | `OLLAMA_TIMEOUT` | 선택 | `10`초. 허용 범위는 0.1~60초입니다. |
 
 정식 환경 변수가 없으면 기존 이름인 `DISCORD_BOT_TOKEN`과 `GUILD_ID`도 사용할 수 있습니다. 환경 변수의 기본 시간은 체크인을 활성화할 때 적용되며, 재시작 후에는 데이터베이스에 저장된 사용자 설정을 따릅니다. 시간대는 `Asia/Seoul`을 사용합니다. 시간대 데이터베이스가 없는 Windows 환경에서는 현재 한국 표준시와 같은 UTC+09:00을 대신 사용합니다.
+
+## 로컬 채팅과 대시보드
+
+`uv run --locked python chat.py`로 Discord와 같은 대화 흐름을 사용할 수 있습니다. `uv run --locked --extra dashboard streamlit run dashboard.py`를 실행하면 `localhost:8501`에서 채팅, 진도, 복습 어휘, 체크인 정책, 연습 탭을 열 수 있습니다. 노트에서 추출한 어휘는 확인한 뒤 저장할 수 있습니다. [대시보드 상세 안내](README.md#machine-learning-features-and-benchmarks)
 
 ## Discord 설정
 
@@ -106,11 +110,11 @@ Ollama와 사용할 로컬 모델을 별도로 설치하고 `OLLAMA_ENABLED=true
 ## 테스트 및 개발
 
 ```powershell
-uv run python -m pytest -q
+uv run python -m pytest tests/ -q
 uv run python check.py
 uv run python -m compileall -q bot.py core.py config.py scheduler.py router.py verification.py recovery.py memory.py llm_adapter.py time_utils.py
 # 모델 저장·재로딩 및 평가 테스트까지 포함합니다.
-uv run --extra research python -m pytest -q
+uv run --extra research python -m pytest tests/ -q
 ```
 
 테스트는 합성 데이터를 담은 임시 SQLite 데이터베이스를 사용하고 Discord와 Ollama를 모의 객체로 대체합니다. 토큰, 실행 중인 봇, 로컬 모델, 외부 서비스가 필요하지 않습니다. `research` 추가 의존성을 설치하지 않으면 모델 평가 테스트는 건너뜁니다. 기존 핵심 테스트 3개도 포함되어 있습니다. 마이그레이션, 영속성, 잘못된 입력, 모든 명령어의 사용자 권한 확인, 예약 재시도·중복 방지·재시작·일시 중지, 검증 상태 전이, 오래된 제안의 승인 차단, 전체 명령어 흐름을 검증합니다.
@@ -130,12 +134,20 @@ uv run --extra research python -m experiments.router.run --seed 42 --samples-per
 
 ## 구현 완료 항목, 실험 및 향후 계획
 
-완료된 MVP 기능은 기존 명령어, 영속적인 진행 보고, 신청 기반 KST DM 체크인, 일시 중지와 재개, 일일 리뷰, 어휘 검증, 승인 후 적용하는 일일 목표 조정, 이력 조회, 규칙 기반 라우팅, 실패 시 기본 응답을 제공하는 선택적 로컬 조언입니다.
+DST.1은 규칙 기반으로 대화 상태를 추적하며 새 일일 목표 변경에 번호가 명시된 승인을 요구합니다. DST.2A는 동결 기준선과 평가 절차를 검증했고 검토 게이트는 잠정 승인되었습니다. DST.2B와 DST.2C는 학술 제출이 끝날 때까지 보류합니다. [학술 제출 동결 보고서](docs/PROJECT_FREEZE.md) · [알려진 한계](docs/KNOWN_LIMITATIONS.md)
 
-완료된 연구 기반은 합성 데이터 생성, 시나리오 계열별 분리, TF-IDF와 로지스틱 회귀 학습, 모델 저장·재로딩, 분류 지표, 혼동 행렬, 규칙 라우터와의 비교입니다. 합성 데이터의 결과는 해당 라우팅 데이터셋에 대한 평가이며, 실제 사용자의 목표 실천에 효과가 있다는 근거는 아닙니다.
+MVP에는 목표 기록, 동의 기반 KST 체크인, 일일 리뷰, 목표 조정 승인, 로컬 채팅, 선택형 Streamlit 대시보드가 포함됩니다. 어휘 복습은 로지스틱 회귀로 회상 확률을 예측하며, 조건을 충족하는 복습이 다섯 번 쌓이면 개인화합니다. [회상 모델](experiments/forgetting_curve/REPORT.md) · [개인화](experiments/personalization/REPORT.md)
 
-향후에는 검토된 라우팅 시나리오와 메타데이터 특성을 다양화하고, 시간에 따른 상태 변화를 다루는 시뮬레이터와 시퀀스 입출력 규약을 정의한 뒤 LSTM 또는 Mamba를 비교할 계획입니다. 그 이후에야 타당한 학습 목표를 갖춘 지식 증류나 크리틱 모델을 검토합니다. LSTM, Mamba, 크리틱, 지식 증류 모델은 아직 학습하거나 평가하지 않았습니다. 임베딩, 벡터 검색, 클라우드 추론, iOS 모니터링, 범용 우선순위·지연 작업 큐, 공개 배포는 이번 MVP의 범위에 포함되지 않습니다. 현재 `DEFER`는 수동으로 논의를 미루라는 결정이며, 지연 추론을 자동 처리하는 워커는 없습니다.
+LinUCB는 추천을 미리 보여주고 섀도 모드에서 관측한 결과로 학습합니다. 실제 메시지는 고정 일정에 따라 발송합니다. 기본 비용 설정의 시뮬레이션에서 LinUCB의 보상은 고정 일정보다 높고 항상 알림을 보내지 않는 정책보다 낮았습니다. [밴딧 보고서](experiments/checkin_bandit/REPORT.md)
+
+오프라인 연구에서는 분리된 시계열 시나리오 계열로 로지스틱 회귀와 LSTM을 비교했고, 학습자별로 분리한 SLAM 파일럿에서 GRU와 LSTM을 평가했습니다. 결과는 각 과제와 데이터 분할에 한정됩니다. 봇의 라우터는 규칙 기반입니다. [시계열 의사결정](experiments/decision_model/results/REPORT.md) · [지식 추적](experiments/knowledge_tracing/results/REPORT.md)
+
+오프라인에서 학습한 라우터는 규칙 기준선보다 낮은 성능을 보였습니다. TinyLlama QLoRA는 JSON 유효성을 높였으나 의미 해석의 정확도는 낮았습니다. 평가한 교사 모델과 분해 방식은 모두 자격 기준에 미달했습니다. [연구 요약](docs/RESEARCH_SUMMARY.md)
+
+별도의 교사 데이터 Phase 2B 파일럿에는 독립 검토를 기다리는 20개 시나리오 계열의 미라벨 후보 60개가 있습니다. 훈련에 사용할 수 있는 후보는 아직 없습니다. SS.1에는 보존된 단일 예제만 있으며 체계적인 평가는 향후 과제입니다. [교사 데이터 파일럿](experiments/dataset_acquisition/README.md) · [SS.1](experiments/semantic_specialization/README.md)
+
+후속 연구는 데이터 검토와 새로운 봉인 시계열 평가부터 진행합니다. 기준선과 검증 목표가 뒷받침될 때 Tiny Mamba, 지식 증류, 크리틱을 검토합니다. 현재 `DEFER`는 사용자가 직접 작업을 미루도록 제안합니다.
 
 개인정보 보호의 한계도 있습니다. SQLite는 암호화되어 있지 않으며 개인정보 보존 기간을 자동 관리하거나 삭제하는 UI는 없습니다. 로컬 파일시스템에 접근할 수 있으면 데이터를 읽을 수 있습니다. 외부로 전송한 메시지는 Discord가 보유합니다. 한 명의 사용자만 허용하는 권한 검사는 Discord 연동 계층에서 수행하며, 도메인 라이브러리는 신뢰할 수 있는 로컬 호출자를 전제로 합니다. 비공개 대화를 학습용으로 자동 수집하지 않습니다. 로그에는 메시지 본문, 개인 레코드, 토큰을 남기지 않습니다. 비밀 값, 데이터베이스, 캐시, 실험 산출물은 Git 추적에서 제외합니다. 이 도우미는 건강 상태를 진단하거나 응답 속도로 사용자의 의도를 추정하지 않습니다.
 
-기존 아키텍처 제안은 [한국어 연구 로드맵](docs/RESEARCH_ROADMAP.ko.md)과 [영문 원본](docs/RESEARCH_ROADMAP.md)에서 확인할 수 있습니다. 이 문서들은 이미 구현된 기능이 아닌 향후 아이디어를 설명합니다. 구현 및 검증 기록은 [docs/IMPLEMENTATION_LOG.md](docs/IMPLEMENTATION_LOG.md)에서 확인할 수 있습니다.
+현재 연구 상태와 기존 아키텍처 제안은 [한국어 연구 로드맵](docs/RESEARCH_ROADMAP.ko.md)에서 확인할 수 있습니다. 구현 이력은 [구현 기록](docs/IMPLEMENTATION_LOG.md)에 정리되어 있습니다.

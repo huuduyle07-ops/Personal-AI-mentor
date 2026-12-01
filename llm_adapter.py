@@ -11,6 +11,7 @@ import aiohttp
 
 from config import local_endpoint
 from dm_intents import CLARIFY, SCHEMA as INTENT_SCHEMA, Interpretation, action, check_report_evidence, validate
+from dm_semantics import SEMANTIC_PROMPT, SEMANTIC_SCHEMA, SemanticEvidenceError, SemanticResult, ground_candidate
 
 log = logging.getLogger(__name__)
 
@@ -104,6 +105,13 @@ HANGUL_SENTENCE = re.compile(r"[가-힣]+(?:[ ,]+[가-힣]+)*[.!?~]?")
 ENGLISH_TEXT = re.compile(r"[A-Za-z][A-Za-z ,.'!?;:()-]*")
 
 
+def _semantic_options(config):
+    options = {"num_ctx": 3072}
+    if config.ollama_cpu_only:
+        options["num_gpu"] = 0
+    return options
+
+
 def validate_sentence(output, word, meanings):
     """(sentence, translation) if the model's output is a usable practice sentence for `word`, else a reason."""
     if not isinstance(output, dict) or set(output) != {"sentence", "translation"}:
@@ -190,6 +198,47 @@ class OllamaAdapter:
         source = reason if reason in {"disabled", "timeout"} else "unavailable_or_invalid"
         return Interpretation([action(CLARIFY)], source, (perf_counter() - start) * 1000, reason)
 
+    async def interpret_semantic(self, text, context=None):
+        """Classify one original utterance and verify proposed slots before dispatch."""
+        if not isinstance(text, str) or len(text) > 2000 or not text.strip():
+            raise ValueError("Input must contain 1 to 2000 characters")
+        start = perf_counter()
+        reason = "disabled"
+        if self.config.ollama_enabled:
+            stage = "json"
+            prompt = SEMANTIC_PROMPT
+            if context:
+                pending = {key: context[key] for key in ("intent", "missing") if key in context}
+                prompt += "\nPending context (slots not supplied by this context): " + json.dumps(pending)
+            log.info("DM stage=semantic outcome=invoked")
+            try:
+                envelope = await asyncio.wait_for(self.transport({
+                    "model": self.config.ollama_model, "stream": False, "think": False,
+                    "format": SEMANTIC_SCHEMA,
+                    "options": {**_semantic_options(self.config), "temperature": 0, "num_predict": 160},
+                    "system": prompt, "prompt": text,
+                }), timeout=self.config.ollama_timeout)
+                response = envelope["response"]
+                if type(response) is not str or len(response) > 2048:
+                    raise ValueError("Invalid response")
+                output = json.loads(response)
+                stage = "schema"
+                actions, candidate, uses_context, reason = ground_candidate(output, text, context)
+                log.info("DM stage=semantic outcome=validated intents=%s", ",".join(a["intent"] for a in actions))
+                return SemanticResult(Interpretation(actions, "ollama", (perf_counter() - start) * 1000, reason),
+                                      candidate, uses_context)
+            except TimeoutError:
+                reason = "timeout"
+            except (OSError, aiohttp.ClientError):
+                reason = "backend_unavailable"
+            except SemanticEvidenceError as error:
+                reason = str(error)
+            except (ValueError, TypeError, KeyError, RecursionError):
+                reason = "invalid_" + stage
+        log.info("DM stage=semantic outcome=clarify reason=%s", reason)
+        source = reason if reason in {"disabled", "timeout"} else "unavailable_or_invalid"
+        return SemanticResult(Interpretation([action(CLARIFY)], source, (perf_counter() - start) * 1000, reason))
+
     async def converse(self, history, text, facts, language="en"):
         """A short natural reply to chit-chat, or None (disabled, failed, or claimed an action)."""
         if not self.config.ollama_enabled or not isinstance(text, str) or not 1 <= len(text.strip()) <= 2000:
@@ -198,11 +247,14 @@ class OllamaAdapter:
         messages = [{"role": "system", "content": CHAT_PROMPT.format(facts=facts, language=name)}]
         messages += [{"role": role, "content": content[:2000]} for role, content in list(history)[-CHAT_TURNS:]]
         messages.append({"role": "user", "content": text + LANGUAGE_NUDGE.get(language, "")})
+        options = {"temperature": 0.3, "num_predict": 160}
+        if self.config.ollama_semantic_enabled:
+            options.update(_semantic_options(self.config))
         start = perf_counter()
         try:
             envelope = await asyncio.wait_for(self.chat_transport({
                 "model": self.config.ollama_model, "messages": messages, "stream": False, "think": False,
-                "options": {"temperature": 0.3, "num_predict": 160},
+                "options": options,
             }), timeout=self.config.ollama_timeout)
             reply = envelope["message"]["content"]
             if not isinstance(reply, str):
@@ -222,11 +274,14 @@ class OllamaAdapter:
         if not self.config.ollama_enabled:
             return {"failure": "disabled"}
         pattern = random.choice(GRAMMAR_PATTERNS) if pattern is None else pattern
+        options = {"temperature": 0.2, "num_predict": 120}
+        if self.config.ollama_semantic_enabled:
+            options.update(_semantic_options(self.config))
         try:
             envelope = await asyncio.wait_for(self.transport({
                 "model": self.config.ollama_model, "stream": False, "think": False, "format": SENTENCE_SCHEMA,
                 "prompt": SENTENCE_PROMPT.format(word=word, meaning=", ".join(sorted(meanings)), pattern=pattern),
-                "options": {"temperature": 0.2, "num_predict": 120},
+                "options": options,
             }), timeout=self.config.ollama_timeout)
             checked = validate_sentence(json.loads(envelope["response"]), word, meanings)
         except (TimeoutError, asyncio.TimeoutError):

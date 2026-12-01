@@ -10,13 +10,16 @@ import active_quiz
 import chat_context
 import focus
 
+from dm_dialogue import Dialogue
+from dm_durations import FRAGMENT, Candidate, duration_candidate, semantic_request_like, semantic_special_intent
 from dm_intents import (
     APPROVE, BARE_DURATION, CHAT, CLARIFY, OBSTACLE, QUERY, QUIZ, RECOVER, REJECT, REPORT,
-    Interpretation, action, interpret, normalized, quiz_answer, rule_actions, validate,
+    Interpretation, action, check_report_evidence, interpret, normalized, quiz_answer, rule_actions, validate,
 )
 from memory import record
 from dm_replies import (
-    AdjustmentPrompt, clarification, domain_message, draft_reply, language, obstacle, proposal_reply, say, unchanged_total,
+    AdjustmentPrompt, clarification, dialogue_reply, domain_message, draft_reply, language, obstacle, proposal_reply, say,
+    semantic_clarification, social_reply, unchanged_total, with_slash_fallback_notice,
 )
 import study_notes
 from time_utils import now_kst, valid_day
@@ -44,6 +47,10 @@ ACTIVE_REQUEST = re.compile(
     r"한글로|받아쓰기|철자|chính tả|viết (?:bằng )?(?:tiếng hàn|chữ hàn)", re.I)
 # A reply to an active quiz: one or two Hangul words, optional trailing punctuation.
 HANGUL_ANSWER = re.compile(r"[\u3131-\u318e\uac00-\ud7a3]+(?:\s+[\u3131-\u318e\uac00-\ud7a3]+)?[.!?~。]*")
+FOLLOW_UP = re.compile(r"\b(?:actually|i (?:mean|meant)|make (?:that|it)|instead|this time|correction)\b|"
+                       r"ý (?:tôi|mình) là|thật ra|정정|그러면|그럼|말고")
+SHORT_DETAIL = re.compile(r"^(?:(?:for|to|by)\s+|(?:this|that) (?:morning|afternoon|evening)\b)|"
+                          r"^(?:\S+(?: \S+){0,3} (?:minutes?|mins?|hours?|phút|giờ)|\d+\s*(?:분|시간))$")
 
 
 def active_request(result, text):
@@ -83,6 +90,8 @@ class Conversation:
     def __init__(self, store, allowed_user_id, adapter, recovery, verification, today, importer=None):
         self.store, self.allowed_user_id = store, allowed_user_id
         self.adapter, self.recovery, self.verification = adapter, recovery, verification
+        self.semantic_enabled = adapter.config.ollama_semantic_enabled
+        self.dialogue = Dialogue(store, recovery)
         self.importer = importer
         self.active = active_quiz.ActiveQuiz(store, verification)
         self.today = today
@@ -104,42 +113,79 @@ class Conversation:
             if await asyncio.to_thread(self._seen, message_id):
                 return None
             result = None
+            candidate = None
+            special = None
+            semantic_check = None
             if sent_day == self.today():
-                # While a quiz is waiting, a short reply that isn't a known request is the answer.
-                pending = await asyncio.to_thread(self._pending_quiz, user, sent_day)
-                active = await asyncio.to_thread(self.active.pending, user, sent_day, window=QUIZ_REPLY_WINDOW)
-                known = rule_actions(text) is not None
-                typed = active_answer(text, pending) if active and not known else None
-                answer = quiz_answer(text) if pending and not known else None
-                if typed:
-                    result = Interpretation([action("ANSWER_ACTIVE", id=active, answer=typed)], "rule")
-                elif answer:
-                    result = Interpretation([action("ANSWER_QUIZ", id=pending, answer=answer)], "rule")
+                known = rule_actions(text)
+                candidate = duration_candidate(text, known, allow_bare_fragment=True, semantic=self.semantic_enabled)
+                if candidate and candidate.intent == FRAGMENT:
+                    operator_only = candidate.slots.keys() == {"operator"} and not candidate.correction
+                    if (operator_only or candidate.slots.get("bare")) and not await asyncio.to_thread(
+                            self.dialogue.accepts_short_fragment, user, sent_day, operator_only=operator_only):
+                        candidate = None
+                if candidate:
+                    result = Interpretation([action(candidate.intent, **candidate.slots)], "duration")
                 else:
-                    result = await interpret(text, self.adapter)
+                    if self.semantic_enabled and not known:
+                        special = semantic_special_intent(text)
+                    # While a quiz is waiting, a short reply that isn't a known request is the answer.
+                    may_answer = not (known or special or (self.semantic_enabled and semantic_request_like(text)))
+                    pending = await asyncio.to_thread(self._pending_quiz, user, sent_day) if may_answer else None
+                    active = (await asyncio.to_thread(self.active.pending, user, sent_day, window=QUIZ_REPLY_WINDOW)
+                              if may_answer else None)
+                    typed = active_answer(text, pending) if active and may_answer else None
+                    answer = quiz_answer(text) if pending and may_answer else None
+                    if special == "focus":
+                        result = Interpretation([action(QUERY, day="today")], "rule")
+                    elif special:
+                        result = Interpretation([action(QUIZ)], "rule")
+                    elif typed:
+                        result = Interpretation([action("ANSWER_ACTIVE", id=active, answer=typed)], "rule")
+                    elif answer:
+                        result = Interpretation([action("ANSWER_QUIZ", id=pending, answer=answer)], "rule")
+                    elif self.semantic_enabled and not known and 0 < len(text) <= 2000 and text.strip():
+                        if self.adapter.config.ollama_enabled:
+                            context, stamp = await asyncio.to_thread(self._semantic_state, user, sent_day)
+                            words = normalized(text).strip(" .,!?")
+                            if context and not (FOLLOW_UP.search(words) or SHORT_DETAIL.search(words)):
+                                context = None
+                            semantic = await self.adapter.interpret_semantic(text, context)
+                            result, candidate = semantic.interpretation, semantic.candidate
+                            semantic_check = (stamp, semantic.uses_context)
+                        else:
+                            result = Interpretation([action(CLARIFY)], "disabled", reason="disabled")
+                    else:
+                        result = await interpret(text, self.adapter)
                 log.warning(
                     "DM interpretation: source=%s, intents=%s, latency_ms=%s",
                     result.source,
                     [action.get("intent") for action in result.actions],
                     result.latency_ms,
                 )
-            if result is not None and focus_request(result, text):
+            if candidate is not None or (semantic_check is not None
+                                         and (semantic_check[1] or result.actions != [action(CHAT)])):
+                reply = await asyncio.to_thread(self._commit, user, message_id, text, sent_day, lang, result, reply_to,
+                                                candidate, semantic_check)
+            elif (special == "focus" or (result is not None and (not self.semantic_enabled or
+                  result.actions != [action(CLARIFY)]) and focus_request(result, text))):
                 if not await asyncio.to_thread(self._accept, user, message_id, sent_day, result):
                     return None
                 snapshot = await asyncio.to_thread(focus.snapshot, self.store, self.verification, user)
                 reply = focus.format_focus(snapshot)
-            elif result is not None and active_request(result, text):
+            elif (special == "active_quiz" or (result is not None and (not self.semantic_enabled or
+                  result.actions == [action(QUIZ)]) and active_request(result, text))):
                 if not await asyncio.to_thread(self._accept, user, message_id, sent_day, result):
                     return None
                 reply = (await self.active_quiz_reply(user, sent_day, lang))[1]
-            elif result is not None and sentence_quiz_request(result, text):
+            elif special == "sentence_quiz" or (result is not None and sentence_quiz_request(result, text)):
                 if not await asyncio.to_thread(self._accept, user, message_id, sent_day, result):
                     return None
                 reply = (await self.quiz_reply(user, sent_day, lang, sentence=True))[1]
-            elif result is not None and chit_chat(result, text):
+            elif result is not None and (result.actions == [action(CHAT)] if self.semantic_enabled else chit_chat(result, text)):
                 if not await asyncio.to_thread(self._accept, user, message_id, sent_day, result):
                     return None
-                reply = await self._converse(user, text, sent_day, lang)
+                reply = await self._converse(user, text, sent_day, lang, result)
             else:
                 reply = await asyncio.to_thread(self._commit, user, message_id, text, sent_day, lang, result, reply_to)
             if reply is not None:
@@ -200,12 +246,26 @@ class Conversation:
                        "model_interpretation" if result.source == "ollama" else "system")
             return True
 
-    async def _converse(self, user, text, day, lang):
-        """A natural reply grounded in read-only status; the old clarification template if the model can't help."""
-        facts = await asyncio.to_thread(chat_context.snapshot, self.store, self.verification, user, day)
-        reply = await self.adapter.converse(list(self.history), text, chat_context.describe(facts), lang)
+    async def _converse(self, user, text, day, lang, result):
+        """Use local wording for simple social turns when the chat model is unavailable."""
+        reply = None
+        if self.adapter.config.ollama_enabled:
+            if self.semantic_enabled:
+                reply = await self.adapter.converse([], text, "No study facts were requested.", lang)
+            else:
+                facts = await asyncio.to_thread(chat_context.snapshot, self.store, self.verification, user, day)
+                reply = await self.adapter.converse(list(self.history), text, chat_context.describe(facts), lang)
+        reply = reply or social_reply(lang, text)
         log.info("DM stage=dispatch outcome=%s", "chat" if reply else "clarify")
-        return reply or clarification(lang, text)
+        return reply or self._clarify(lang, text, result)
+
+    def _clarify(self, lang, text, result):
+        reply = (semantic_clarification(lang, text, result.reason) if self.semantic_enabled
+                 else clarification(lang, text))
+        if (result.source in {"disabled", "timeout", "unavailable_or_invalid", "ollama"}
+                and result.reason != "semantic_unsupported"):
+            return with_slash_fallback_notice(lang, reply)
+        return reply
 
     async def import_notes(self, user, message_id, filename, data, sent_day):
         """Extract vocabulary from an uploaded file or photo and ask the user to confirm it."""
@@ -236,7 +296,12 @@ class Conversation:
         with self.store.connect() as db:
             return db.execute("SELECT 1 FROM dm_receipts WHERE message_id=?", (message_id,)).fetchone() is not None
 
-    def _commit(self, user, message_id, text, sent_day, lang, result, reply_to):
+    def _semantic_state(self, user, day):
+        with self.store.connect() as db:
+            db.execute("BEGIN")
+            return self.dialogue.semantic_state(db, user, day)
+
+    def _commit(self, user, message_id, text, sent_day, lang, result, reply_to, candidate=None, semantic_check=None):
         with self.store.transaction() as db:
             receipt = db.execute("INSERT OR IGNORE INTO dm_receipts(message_id,user_id) VALUES(?,?)",
                                  (message_id, user))
@@ -247,12 +312,27 @@ class Conversation:
                 return say(lang, "The KST day changed. Please send your request again for today.",
                            "Đã sang ngày mới theo giờ Hàn Quốc. Bạn hãy gửi lại yêu cầu cho hôm nay.",
                            "한국 시간으로 날짜가 바뀌었어요. 오늘 요청을 다시 보내 주세요.")
-            if result.source not in {"rule", "input_limit", "disabled"}:
+            if result.source not in {"rule", "duration", "input_limit", "disabled"}:
                 record(db, user, sent_day, "dm_interpretation",
                        {"outcome": result.source, "reason": result.reason, "latency_ms": result.latency_ms},
                        "model_interpretation" if result.source == "ollama" else "system")
             db.execute("SAVEPOINT dm_action")
             try:
+                if semantic_check is not None:
+                    stamp, uses_context = semantic_check
+                    writes = candidate is not None or result.actions[0]["intent"] not in {QUERY, CLARIFY, CHAT}
+                    if (writes or uses_context) and stamp != self.dialogue.semantic_state(db, user, sent_day)[1]:
+                        return semantic_clarification(lang, text, "state_changed")
+                    if result.actions[0]["intent"] == RECOVER and candidate is None:
+                        candidate = Candidate(RECOVER, {"scope": result.actions[0]["when"]})
+                if candidate is not None:
+                    outcome = self.dialogue.submit(db, user, sent_day, candidate, lang)
+                    if not isinstance(outcome, Candidate):
+                        return outcome
+                    actions = [action(REPORT, minutes=outcome.slots["minutes"])]
+                    if semantic_check is None:
+                        check_report_evidence(actions, text)
+                    result = Interpretation(actions, result.source)
                 return self._dispatch(db, user, sent_day, receipt.lastrowid, result, text, lang, reply_to)
             except ValueError as error:
                 db.execute("ROLLBACK TO dm_action")
@@ -272,7 +352,15 @@ class Conversation:
                 if kind in {"PENDING_DECISION", "CONFIRM_DRAFT"}:
                     return study_notes.confirm(db, user, day)
                 return study_notes.cancel(db, user)
-            if kind == "PENDING_DECISION":
+            reply = self.dialogue.decide(db, user, day, first, lang,
+                                         has_draft=self._pending_draft(db, user, day) is not None)
+            if reply:
+                return reply
+            if self.semantic_enabled and kind == APPROVE and first.get("id") is None:
+                proposal = self._pending_proposal(db, user, day)
+                if proposal is not None:
+                    return dialogue_reply(lang, "confirm", number=proposal)
+            if kind == "PENDING_DECISION" and not self.semantic_enabled:
                 if reply_to is not None and normalized(text).rstrip(".! ") == "được chứ":
                     prompt = db.execute("SELECT json_extract(payload,'$.proposal_id') AS proposal_id FROM events "
                                         "WHERE user_id=? AND day=? AND kind='dm_approval_prompt' AND source='system' "
@@ -319,12 +407,12 @@ class Conversation:
         if kinds == {QUIZ}:
             # Starting a quiz records nothing about progress or plans, so it needs no confirmation.
             return self._apply(db, user, day, actions, lang)
-        if kinds == {CHAT}:
-            return clarification(lang, text)
         if CLARIFY in kinds or CHAT in kinds:
             log.info("DM stage=dispatch outcome=clarify source=%s reason=%s", result.source, result.reason or kind)
-            return clarification(lang, text)
-        plan = self.store.plan(db, user, day)
+            return self._clarify(lang, text, result)
+        if REPORT in kinds:
+            self.dialogue.finish_report(db, user, day)
+        plan = self.store.plan_snapshot(db, user, day)
         prior = self._latest(db, user, day)
         if prior is not None and any(item["intent"] == REPORT and item["minutes"] == prior["minutes"] for item in actions):
             # Repeating the recorded total changes nothing, so it needs no draft or confirmation.
@@ -352,7 +440,7 @@ class Conversation:
         words = normalized(text).strip(".! ")
         named_korean = any(word in words for word in ("korean", "tiếng hàn", "한국어"))
         other_goal = named_korean and normalized(plan["title"]) not in {"korean", "tiếng hàn", "한국어"}
-        if (len(actions) > 1 or result.source == "ollama"
+        if (len(actions) > 1 or result.source in {"ollama", "duration"}
                 or (REPORT in kinds and (prior or other_goal or re.fullmatch(BARE_DURATION, words)))):
             draft = json.dumps(actions)
             report_id = prior["id"] if prior else None
@@ -409,8 +497,7 @@ class Conversation:
             return row["id"]
         return None
 
-    @staticmethod
-    def _pending_prompt(db, user, day, lang):
+    def _pending_prompt(self, db, user, day, lang):
         draft = db.execute("SELECT receipt_id FROM dm_drafts WHERE user_id=? AND day=?", (user, day)).fetchone()
         if draft:
             n = draft["receipt_id"]
@@ -421,6 +508,8 @@ class Conversation:
                               "ORDER BY id DESC LIMIT 1", (user, day)).fetchone()
         if proposal:
             n = proposal["id"]
+            if self.semantic_enabled:
+                return dialogue_reply(lang, "confirm", number=n)
             return say(lang, f"Plan changes need an explicit approval: reply approve or reject (or “approve #{n}”).",
                        f"Để duyệt đề xuất đang chờ, hãy trả lời “đồng ý” (hoặc “đồng ý #{n}”).",
                        f"대기 중인 제안을 승인하려면 “승인”이라고 답해 주세요 (또는 “승인 #{n}”).")
@@ -442,7 +531,7 @@ class Conversation:
         db.execute("DELETE FROM dm_drafts WHERE user_id=?", (user,))
         if decision["intent"] == "DISCARD_DRAFT":
             return say(lang, "Draft discarded.", "Đã hủy bản nháp.", "초안을 취소했어요.")
-        plan = self.store.plan(db, user, day)
+        plan = self.store.plan_snapshot(db, user, day)
         latest = self._latest(db, user, day)
         if plan["revision"] != draft["revision"] or draft["report_id"] != (latest["id"] if latest else None):
             return say(lang, "Your plan or reported total changed since that draft. Please send an updated request.",
@@ -475,7 +564,7 @@ class Conversation:
             except ValueError as exc:
                 messages.append(domain_message(lang, exc))
             else:
-                messages.append(proposal_reply(lang, proposal))
+                messages.append(proposal_reply(lang, proposal, numbered=self.semantic_enabled))
         if QUIZ in slots:
             task = self.verification.start(user, day, db=db)
             messages.append(task["prompt"] + " " + say(lang, "Just reply with the English meaning.",
@@ -483,7 +572,7 @@ class Conversation:
         if QUERY in slots:
             messages.append(self._progress(db, user, day, slots[QUERY]["day"], lang))
         reply = " ".join(messages)
-        if proposal and lang == "vi":
+        if proposal and lang == "vi" and not self.semantic_enabled:
             return AdjustmentPrompt(reply, proposal["id"])
         return reply
 
@@ -492,7 +581,7 @@ class Conversation:
             day = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
             if not db.execute("SELECT 1 FROM daily_goals WHERE user_id=? AND day=?", (user, day)).fetchone():
                 return say(lang, f"I have no saved plan or report for {day}.", f"Chưa có kế hoạch hay báo cáo cho ngày {day}.", f"{day}의 계획이나 보고 기록이 없어요.")
-        data = self.store.summary(user, day, db=db)
+        data = self.store.summary(user, day, db=db, materialize=False)
         if data is None:
             return domain_message(lang, "Create a goal first with /setgoal.")
         minutes = data["minutes"]
@@ -505,6 +594,10 @@ class Conversation:
         message = say(lang, message, f"{vi} cho {title} ngày {day}. Mục tiêu là {target} phút (ban đầu {original}).",
                       f"{day} {title}: {ko}. 목표는 {target}분(원래 {original}분)이에요.")
         if minutes is not None:
+            message += (say(lang, " You met the daily target.", " Bạn đã đạt mục tiêu trong ngày.", " 그날 목표를 달성했어요.")
+                        if data["target_reached"] else
+                        say(lang, " You haven't reached the daily target yet.", " Bạn chưa đạt mục tiêu trong ngày.",
+                            " 그날 목표에 아직 도달하지 않았어요."))
             state = data["verification_state"]
             message += (say(lang, " No vocabulary result yet.", " Chưa có kết quả kiểm tra từ vựng.", " 아직 단어 퀴즈 결과가 없어요.")
                         if state == "reported" else say(lang, f" Vocabulary quiz: {state}.", f" Kết quả từ vựng: {state}.", f" 단어 퀴즈: {state}."))

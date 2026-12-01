@@ -120,6 +120,7 @@ def test_reply_claiming_an_action_falls_back_to_the_template(local):
         "message": {"content": "Great job! I've logged 30 minutes for you."}})
     reply = say(local, "studied a bunch today")[0]
     assert "logged" not in reply and "Would you like" in reply
+    assert "Please use slash commands as LLM fallback is failed" in reply.splitlines()
 
 
 def test_study_logs_and_quizzes_still_use_the_router(local):
@@ -135,10 +136,21 @@ def test_numbers_keep_the_clarification_template(local):
     local.conversation.adapter.chat_transport.assert_not_called()
 
 
-def test_without_the_model_the_old_reply_is_unchanged(store, monkeypatch):
+def test_without_the_model_greeting_gets_a_local_reply(store, monkeypatch):
     monkeypatch.setattr(chat, "today", lambda: DAY)
     session = chat.LocalChat(Config(ollama_enabled=False), store, USER)
-    assert say(session, "hello")[0].startswith("Would you like to log study time")
+    before = snapshot_db(store)
+    assert say(session, "hello") == ["Hi! How can I help with your studying today?"]
+    assert snapshot_db(store) == before
+
+
+@pytest.mark.parametrize("semantic", [False, True])
+def test_no_fallback_answer_suggests_slash_commands(store, monkeypatch, semantic):
+    monkeypatch.setattr(chat, "today", lambda: DAY)
+    session = chat.LocalChat(Config(ollama_semantic_enabled=semantic), store, USER)
+    unknown, negated = say(session, "Where do I stand?", "Don't set today's target to 20 minutes")
+    assert "Please use slash commands as LLM fallback is failed" in unknown.splitlines()
+    assert "LLM fallback" not in negated
 
 
 def test_intent_prompt_is_the_benchmarked_version():

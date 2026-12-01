@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DST.2 conversation record, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scenario_id", "scenario_family", "semantic_family", "paraphrase_group", "source_kind", "initial", "turns"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "scenario_id": {"$ref": "#/$defs/id"},
+    "scenario_family": {"$ref": "#/$defs/id"},
+    "semantic_family": {"$ref": "#/$defs/id"},
+    "paraphrase_group": {"$ref": "#/$defs/id"},
+    "source_kind": {"enum": ["synthetic_human", "synthetic_reviewed"]},
+    "initial": {"$ref": "#/$defs/initial"},
+    "turns": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/turn"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 120},
+    "date": {"type": "string", "format": "date"},
+    "time": {"type": "string", "format": "date-time"},
+    "target": {"type": "integer", "minimum": 1, "maximum": 600},
+    "effective_target": {"type": "integer", "minimum": 0, "maximum": 600},
+    "minutes": {"type": "integer", "minimum": 0},
+    "report": {"type": "integer", "minimum": 0, "maximum": 1440},
+    "message_id": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "scope": {"enum": ["today", "yesterday", "tomorrow", "recurring", "other", "conflicting"]},
+    "intent": {
+      "enum": ["QUERY_PROGRESS", "REPORT_PROGRESS", "SET_DAILY_TARGET", "ADJUST_DAILY_TARGET", "RESTORE_DAILY_TARGET", "TRANSFER_DURATION", "REQUEST_RECOVERY", "REPORT_OBSTACLE", "REQUEST_VERIFICATION", "GENERAL_CONVERSATION", "PLANNED_STUDY", "APPROVE_ADJUSTMENT", "REJECT_ADJUSTMENT", "CONFIRM_DRAFT", "CANCEL_PENDING", "AFFIRM", "DENY", "OTHER_OPERATION"]
+    },
+    "plan_intent": {"enum": ["SET_DAILY_TARGET", "ADJUST_DAILY_TARGET", "RESTORE_DAILY_TARGET", "TRANSFER_DURATION", "REQUEST_RECOVERY"]},
+    "day_seed": {
+      "type": "object", "additionalProperties": false, "required": ["day", "target_minutes", "original_target_minutes"],
+      "properties": {
+        "day": {"$ref": "#/$defs/date"}, "target_minutes": {"$ref": "#/$defs/effective_target"},
+        "original_target_minutes": {"$ref": "#/$defs/target"},
+        "report_minutes": {"$ref": "#/$defs/report"}
+      }
+    },
+    "prior_transfer": {
+      "type": "object", "additionalProperties": false, "required": ["from_day", "to_day", "minutes"],
+      "properties": {"from_day": {"$ref": "#/$defs/date"}, "to_day": {"$ref": "#/$defs/date"},
+        "minutes": {"$ref": "#/$defs/target"}}
+    },
+    "initial": {
+      "type": "object", "additionalProperties": false, "required": ["at", "goal"],
+      "properties": {
+        "at": {"$ref": "#/$defs/time"},
+        "goal": {
+          "type": ["object", "null"], "additionalProperties": false, "required": ["title", "minutes"],
+          "properties": {"title": {"type": "string", "minLength": 1}, "minutes": {"$ref": "#/$defs/target"}}
+        },
+        "days": {"type": "array", "items": {"$ref": "#/$defs/day_seed"}},
+        "prior_transfers": {"type": "array", "items": {"$ref": "#/$defs/prior_transfer"}}
+      }
+    },
+    "environment_event": {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["restart", "recurring_goal_edit", "daily_target_edit", "report_revision"]},
+        "day": {"$ref": "#/$defs/date"}, "minutes": {"$ref": "#/$defs/report"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"enum": ["daily_target_edit", "report_revision"]}}}, "then": {"required": ["day", "minutes"]}},
+        {"if": {"properties": {"kind": {"const": "recurring_goal_edit"}}}, "then": {"required": ["minutes"], "not": {"required": ["day"]}}},
+        {"if": {"properties": {"kind": {"enum": ["recurring_goal_edit", "daily_target_edit"]}}}, "then": {"properties": {"minutes": {"$ref": "#/$defs/target"}}}},
+        {"if": {"properties": {"kind": {"const": "restart"}}}, "then": {"maxProperties": 1}}
+      ]
+    },
+    "delivery": {
+      "type": "object", "additionalProperties": false, "required": ["actor", "channel", "sent_at", "received_at", "message_id"],
+      "properties": {
+        "actor": {"enum": ["owner", "other", "bot"]}, "channel": {"enum": ["dm", "guild", "numbered_adjust"]},
+        "sent_at": {"$ref": "#/$defs/time"}, "received_at": {"$ref": "#/$defs/time"},
+        "message_id": {"$ref": "#/$defs/message_id"}, "reply_to": {"$ref": "#/$defs/message_id"}
+      }
+    },
+    "slots": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "scope": {"$ref": "#/$defs/scope"}, "source_scope": {"$ref": "#/$defs/scope"},
+        "date": {"$ref": "#/$defs/date"}, "source_date": {"$ref": "#/$defs/date"},
+        "minutes": {"$ref": "#/$defs/minutes"}, "direction": {"enum": ["set", "up", "down"]},
+        "operator": {"enum": ["absolute", "relative"]}, "subject": {"type": "string", "minLength": 1},
+        "reason": {"enum": ["tired", "busy", "other"]}, "item_number": {"$ref": "#/$defs/message_id"}
+      }
+    },
+    "interpretation": {
+      "type": "object", "additionalProperties": false, "required": ["intent", "polarity", "slots"],
+      "properties": {
+        "intent": {"$ref": "#/$defs/intent"}, "polarity": {"enum": ["affirmative", "tentative", "negated"]},
+        "slots": {"$ref": "#/$defs/slots"}
+      }
+    },
+    "semantic": {
+      "type": "object", "additionalProperties": false, "required": ["disposition", "expression", "interpretations"],
+      "properties": {
+        "disposition": {"enum": ["clear", "missing_slots", "ambiguous", "unsupported", "out_of_domain", "mixed_supported", "mixed_unsupported", "no_operation"]},
+        "expression": {"enum": ["explicit", "implicit", "fragment", "none"]},
+        "interpretations": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/interpretation"}},
+        "missing": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/clarification_field"}},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"disposition": {"const": "no_operation"}}}, "then": {"properties": {"interpretations": {"maxItems": 0}, "expression": {"const": "none"}}}, "else": {"properties": {"interpretations": {"minItems": 1}, "expression": {"not": {"const": "none"}}}}},
+        {"if": {"properties": {"disposition": {"const": "missing_slots"}}}, "then": {"required": ["missing"], "properties": {"missing": {"minItems": 1}}}},
+        {"if": {"properties": {"disposition": {"enum": ["clear", "missing_slots", "unsupported", "out_of_domain"]}}}, "then": {"properties": {"interpretations": {"maxItems": 1}}}},
+        {"if": {"properties": {"disposition": {"enum": ["clear", "missing_slots", "ambiguous", "mixed_supported"]}}}, "then": {"properties": {"interpretations": {"items": {"properties": {"intent": {"not": {"const": "OTHER_OPERATION"}}}}}}}},
+        {"if": {"properties": {"disposition": {"const": "out_of_domain"}}}, "then": {"properties": {"interpretations": {"items": {"properties": {"intent": {"const": "OTHER_OPERATION"}}}}}}},
+        {"if": {"properties": {"disposition": {"enum": ["ambiguous", "mixed_supported", "mixed_unsupported"]}}}, "then": {"properties": {"interpretations": {"minItems": 2}}}},
+        {
+          "if": {"properties": {"disposition": {"const": "mixed_supported"}}},
+          "then": {"properties": {"interpretations": {
+            "maxItems": 2,
+            "allOf": [
+              {"contains": {"properties": {"intent": {"const": "REPORT_PROGRESS"}}}},
+              {"contains": {"properties": {"intent": {"const": "TRANSFER_DURATION"}}}}
+            ]
+          }}}
+        }
+      ]
+    },
+    "clarification_field": {"enum": ["intent", "minutes", "quantity_role", "scope", "source_scope", "direction", "operator", "report_prerequisite", "operation_selection", "subject", "reference"]},
+    "decline_reason": {"enum": ["unsupported_operation", "unsupported_combination", "out_of_domain", "invalid_value", "no_goal", "precondition_failed", "wrong_reference", "stale_pending", "closed_item", "late_delivery", "unauthorized_actor"]},
+    "reply": {
+      "type": "object", "additionalProperties": false, "required": ["acts"],
+      "properties": {
+        "acts": {"type": "array", "uniqueItems": true, "items": {"enum": ["status", "clarify", "show_draft", "request_report_confirmation", "show_proposal", "request_numbered_approval", "acknowledge_report", "acknowledge_decision", "acknowledge_obstacle", "decline", "chat", "adjacent_capability"]}},
+        "facts": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "day": {"$ref": "#/$defs/date"}, "second_day": {"$ref": "#/$defs/date"},
+            "goal_title": {"type": "string", "minLength": 1}, "plan_available": {"type": "boolean"},
+            "target_minutes": {"$ref": "#/$defs/effective_target"}, "original_target_minutes": {"$ref": "#/$defs/target"},
+            "second_target_minutes": {"$ref": "#/$defs/target"},
+            "report_minutes": {"anyOf": [{"$ref": "#/$defs/report"}, {"type": "null"}]},
+            "draft_report_minutes": {"$ref": "#/$defs/report"},
+            "proposal_number": {"$ref": "#/$defs/message_id"}, "approved_proposal_number": {"$ref": "#/$defs/message_id"},
+            "decline_reason": {"$ref": "#/$defs/decline_reason"}
+          },
+          "dependentRequired": {"second_day": ["second_target_minutes"], "second_target_minutes": ["second_day"]}
+        },
+        "asks_for": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/clarification_field"}},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"acts": {"maxItems": 0}}}, "then": {"not": {"anyOf": [{"required": ["facts"]}, {"required": ["asks_for"]}]}}},
+        {
+          "if": {"properties": {"acts": {"contains": {"const": "clarify"}}}},
+          "then": {"required": ["asks_for"], "properties": {"asks_for": {"minItems": 1}}},
+          "else": {"not": {"required": ["asks_for"]}}
+        },
+        {
+          "if": {"properties": {"acts": {"contains": {"const": "decline"}}}},
+          "then": {"required": ["facts"], "properties": {"facts": {"required": ["decline_reason"]}}},
+          "else": {"properties": {"facts": {"not": {"required": ["decline_reason"]}}}}
+        },
+        {"if": {"properties": {"acts": {"contains": {"const": "status"}}}}, "then": {"required": ["facts"], "properties": {"facts": {"required": ["day"], "minProperties": 2}}}},
+        {"if": {"properties": {"acts": {"contains": {"const": "request_numbered_approval"}}}}, "then": {"required": ["facts"], "properties": {"facts": {"required": ["proposal_number"]}}}},
+        {
+          "if": {"properties": {"acts": {"contains": {"const": "show_proposal"}}}},
+          "then": {"required": ["facts"], "properties": {
+            "acts": {"contains": {"const": "request_numbered_approval"}},
+            "facts": {"required": ["day", "target_minutes", "proposal_number"]}
+          }}
+        },
+        {
+          "if": {"properties": {"acts": {"contains": {"const": "show_draft"}}}},
+          "then": {"required": ["facts"], "properties": {
+            "acts": {"contains": {"const": "request_report_confirmation"}},
+            "facts": {"required": ["day", "draft_report_minutes"]}
+          }}
+        },
+        {"if": {"properties": {"acts": {"contains": {"const": "acknowledge_report"}}}}, "then": {"required": ["facts"], "properties": {"facts": {"required": ["day", "report_minutes"], "properties": {"report_minutes": {"$ref": "#/$defs/report"}}}}}}
+      ]
+    },
+    "target_effect": {
+      "type": "object", "additionalProperties": false, "required": ["day", "minutes"],
+      "properties": {"day": {"$ref": "#/$defs/date"}, "minutes": {"$ref": "#/$defs/effective_target"}}
+    },
+    "proposal": {
+      "type": "object", "additionalProperties": false, "required": ["intent", "number", "targets"],
+      "properties": {
+        "intent": {"$ref": "#/$defs/plan_intent"}, "number": {"$ref": "#/$defs/message_id"},
+        "targets": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/target_effect"}}
+      },
+      "if": {"properties": {"intent": {"const": "TRANSFER_DURATION"}}},
+      "then": {"properties": {"targets": {"minItems": 2}}},
+      "else": {"properties": {"targets": {"maxItems": 1, "items": {"properties": {"minutes": {"$ref": "#/$defs/target"}}}}}}
+    },
+    "mutation": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "value"],
+      "properties": {
+        "kind": {"enum": ["daily_target", "report_total", "carryover", "recurring_goal", "obstacle_record", "verification"]},
+        "day": {"$ref": "#/$defs/date"}, "to_day": {"$ref": "#/$defs/date"},
+        "value": {"type": ["integer", "string"], "minimum": 0, "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"enum": ["daily_target", "report_total", "carryover", "obstacle_record", "verification"]}}}, "then": {"required": ["day"]}},
+        {"if": {"properties": {"kind": {"const": "carryover"}}}, "then": {"required": ["to_day"]}, "else": {"not": {"required": ["to_day"]}}},
+        {"if": {"properties": {"kind": {"const": "daily_target"}}}, "then": {"properties": {"value": {"$ref": "#/$defs/effective_target"}}}},
+        {"if": {"properties": {"kind": {"const": "report_total"}}}, "then": {"properties": {"value": {"$ref": "#/$defs/report"}}}},
+        {"if": {"properties": {"kind": {"enum": ["carryover", "recurring_goal"]}}}, "then": {"properties": {"value": {"$ref": "#/$defs/target"}}}},
+        {"if": {"properties": {"kind": {"enum": ["obstacle_record", "verification"]}}}, "then": {"properties": {"value": {"type": "string"}}}}
+      ]
+    },
+    "expected": {
+      "type": "object", "additionalProperties": false, "required": ["reply", "proposals", "mutations", "dialogue_state", "proposal_status_changes", "draft_status"],
+      "properties": {
+        "reply": {"$ref": "#/$defs/reply"}, "proposals": {"type": "array", "maxItems": 1, "items": {"$ref": "#/$defs/proposal"}},
+        "mutations": {"type": "array", "items": {"$ref": "#/$defs/mutation"}},
+        "dialogue_state": {"enum": ["idle", "collecting", "awaiting_approval", "completed", "cancelled"]},
+        "proposal_status_changes": {
+          "type": "array", "uniqueItems": true, "items": {
+            "type": "object", "additionalProperties": false, "required": ["number", "status"],
+            "properties": {"number": {"$ref": "#/$defs/message_id"}, "status": {"enum": ["pending", "approved", "rejected", "cancelled"]}}
+          }
+        },
+        "draft_status": {"enum": ["none", "pending", "confirmed", "discarded"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"proposals": {"minItems": 1}}},
+          "then": {"properties": {
+            "proposal_status_changes": {"contains": {"properties": {"status": {"const": "pending"}}}},
+            "reply": {"properties": {"acts": {"contains": {"const": "show_proposal"}}}}
+          }}
+        },
+        {
+          "if": {"properties": {"proposal_status_changes": {"contains": {"properties": {"status": {"const": "approved"}}}}}},
+          "then": {"properties": {
+            "proposal_status_changes": {"contains": {"properties": {"status": {"const": "approved"}}}, "minContains": 1, "maxContains": 1},
+            "mutations": {"contains": {"properties": {"kind": {"const": "daily_target"}}}},
+            "reply": {"required": ["facts"], "properties": {
+              "acts": {"contains": {"const": "acknowledge_decision"}},
+              "facts": {"required": ["approved_proposal_number"]}
+            }}
+          }},
+          "else": {"properties": {
+            "mutations": {"not": {"contains": {"properties": {"kind": {"enum": ["daily_target", "carryover"]}}}}},
+            "reply": {"properties": {"facts": {"not": {"required": ["approved_proposal_number"]}}}}
+          }}
+        }
+      ]
+    },
+    "turn": {
+      "type": "object", "additionalProperties": false, "required": ["text", "language", "lexical_family", "delivery", "semantic", "expected"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1}, "language": {"enum": ["en", "vi", "ko", "mixed", "other", "und"]},
+        "lexical_family": {"$ref": "#/$defs/id"}, "delivery": {"$ref": "#/$defs/delivery"},
+        "response_message_id": {"$ref": "#/$defs/message_id"},
+        "before_delivery": {"type": "array", "items": {"$ref": "#/$defs/environment_event"}},
+        "semantic": {"$ref": "#/$defs/semantic"}, "expected": {"$ref": "#/$defs/expected"}
+      }
+    }
+  }
+}

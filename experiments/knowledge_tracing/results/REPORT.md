@@ -135,7 +135,7 @@ Full search: 28 main/capacity candidates plus 15 retrained controls; 2,112.29 se
 
 RSS samples whole-process resident memory every 20 ms, including interpreter, libraries, datasets and allocator caching; brief peaks can be missed. Per-model RSS values share one process and are not isolated model requirements. Training monitoring covers candidate/control construction and fitting, after initial encoder fitting. Serialized predictor size includes encoder metadata, not optimizer state. Inference uses 150 warmed single-query predictions including historical feature encoding, excluding I/O/startup, on a shared local machine. Timing is descriptive and not a dedicated hardware benchmark.
 
-Environment: Windows build 10.0.26300; Python 3.11.9; Intel Family 6 Model 154; torch 2.15.0+cpu; numpy 2.4.6; scikit-learn 1.9.1; pyarrow 23.0.1; matplotlib 3.11.2; psutil 7.2.2. The isolated uv lock records the exact dependencies; no CUDA installation was used.
+Environment: Windows build 10.0.26300; Python 3.11.9; Intel Family 6 Model 154; torch 2.15.0+cpu; numpy 2.4.6; scikit-learn 1.9.1; pyarrow 23.0.1; matplotlib 3.11.2; psutil 7.2.2. The original run used the experiment’s then-current lockfile and CPU PyTorch.
 
 - Default repository tests: **86 passed, 2 optional suites skipped**, one existing audioop deprecation warning. Windows asyncio required sandbox-external local socketpair access; Discord/backend calls remained mocked and database fixtures were synthetic.
 - Previous temporal experiment: **8 passed** in its existing environment.
@@ -156,8 +156,8 @@ The pinned conversion’s card has a language-direction inconsistency and the co
 From the repository root, use a fresh run directory (the measured pilot is sealed):
 
 ```powershell
-uv --cache-dir .uv-cache sync --project experiments/knowledge_tracing --locked --python 3.11
-uv run --project experiments/knowledge_tracing --locked python -m experiments.knowledge_tracing.benchmark --output experiments/knowledge_tracing/artifacts/reproduce
+uv --cache-dir .uv-cache sync --locked --extra experiments --extra cpu
+uv run --locked --extra experiments --extra cpu python -m experiments.knowledge_tracing.benchmark --output experiments/knowledge_tracing/artifacts/reproduce
 ```
 
 Add `--offline` to the benchmark after data is cached; add uv’s `--offline` before `python` to prohibit dependency networking. Individual preprocessing/training/evaluation commands and unchanged-artifact replay are in [README](../README.md). Trained selected models remain in ignored `artifacts/pilot/models/gru_L64_None/` and `lstm_L64_None/`; `selection.json` records all hashes and choices. No raw records, caches or trained weights are intended for Git. [Full aggregate metrics](results.json) retain every evaluated condition, learning curve, confusion matrix and calibration bin.
