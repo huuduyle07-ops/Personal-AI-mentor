@@ -11,12 +11,14 @@
 **Thời gian thử nghiệm ban đầu:** 7 ngày  
 **Chiến lược phát triển:** Python Prototype → Nghiên cứu mô hình → Rust Runtime
 
-## Trạng thái sau khi hợp nhất develop
+## Trạng thái tại mốc đóng băng học thuật
 
 - **Đã triển khai.** Discord, chat terminal và dashboard Streamlit tùy chọn dùng chung luồng mục tiêu, xác nhận và quiz. Mô hình recall logistic cá nhân hóa sau năm lượt ôn đủ điều kiện. [README tiếng Việt](../README.vi.md)
 - **Shadow mode.** LinUCB quan sát và chấm điểm kết quả. Lịch người dùng đã bật vẫn quyết định thời điểm gửi. Kết quả mô phỏng phụ thuộc vào chi phí gán cho mỗi lời nhắc. [Báo cáo bandit](../experiments/checkin_bandit/REPORT.md)
 - **Đã đo ngoại tuyến.** Mô hình quyết định theo thời gian đã so sánh thống kê, hồi quy logistic và LSTM trên các nhóm cơ chế tách biệt. Pilot SLAM chia theo người học và có kết quả GRU, LSTM cùng các đường cơ sở. [Mô hình quyết định](../experiments/decision_model/results/REPORT.md) · [Knowledge tracing](../experiments/knowledge_tracing/results/REPORT.md)
-- **Chờ kiểm chứng.** Phase 2B có 60 mẫu chưa gán nhãn trong 20 nhóm, chờ người đánh giá độc lập. SS.1 có kiểm tra trạng thái ẩn TinyLlama và minh họa loại bỏ đóng góp của một neuron. Thăm dò và đánh giá hệ thống còn chờ thực hiện. [Phase 2B](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
+- **Đã triển khai DST.1 và kiểm tra DST.2A.** MVP theo dõi trạng thái hội thoại bằng quy tắc. Đường cơ sở và bộ chấm điểm đã được kiểm tra. Mốc rà soát được chấp nhận tạm thời. DST.2B và DST.2C tạm dừng đến sau khi nộp bài. [Báo cáo đóng băng](PROJECT_FREEZE.md)
+- **Kết quả âm.** Router học có kết quả thấp hơn quy tắc. LinUCB có phần thưởng thấp hơn chính sách im lặng ở mức chi phí mô phỏng chính. Adapter PM có độ chính xác thấp, và các mô hình giáo viên cùng phương án phân rã đều không đạt tiêu chí. [Tóm tắt nghiên cứu](RESEARCH_SUMMARY.md)
+- **Chờ kiểm chứng.** Pilot riêng về dữ liệu giáo viên ở Phase 2B có 60 mẫu chưa gán nhãn trong 20 nhóm, chờ đánh giá độc lập. SS.1 là minh họa trên một ví dụ. [Pilot dữ liệu](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
 - **Kế hoạch.** Dùng dữ liệu phát triển để sửa các phép kiểm soát của benchmark đã ghi nhận và niêm phong các nhóm đánh giá mới trước khi quyết định thử thêm mô hình chuỗi, distillation hoặc critic. Bản thảo v0.2 bên dưới lưu các mốc ban đầu. [Notebook và quy trình](../experiments/README.md)
 
 ---

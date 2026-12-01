@@ -124,12 +124,12 @@ class GoalStore:
             record(db, user_id, day, "progress_reported", {"minutes": minutes, "report_id": result.lastrowid})
             return ReportResult(result.lastrowid, changed=True)
 
-    def summary(self, user_id, day, *, db=None):
+    def summary(self, user_id, day, *, db=None, materialize=True):
         valid_day(day)
         with (self.connect() if db is None else nullcontext(db)) as db:
             if not db.execute("SELECT 1 FROM goals WHERE user_id=?", (user_id,)).fetchone():
                 return None
-            plan = self.plan(db, user_id, day)
+            plan = (self.plan if materialize else self.plan_snapshot)(db, user_id, day)
             report = db.execute(
                 "SELECT * FROM progress_events WHERE user_id=? AND day=? ORDER BY id DESC LIMIT 1",
                 (user_id, day),

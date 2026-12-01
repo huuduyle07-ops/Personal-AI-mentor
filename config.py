@@ -41,10 +41,16 @@ class Config:
     ollama_model: str = "qwen3:0.6b"
     ollama_timeout: float = 10.0
     ollama_vision_model: str = "qwen2.5vl:3b"
+    ollama_semantic_enabled: bool = False
+    ollama_cpu_only: bool = False
 
     def __post_init__(self):
         if type(self.ollama_enabled) is not bool:
             raise ValueError("Ollama enabled must be a boolean")
+        if type(self.ollama_semantic_enabled) is not bool:
+            raise ValueError("Ollama semantic fallback must be a boolean")
+        if type(self.ollama_cpu_only) is not bool:
+            raise ValueError("Ollama CPU-only mode must be a boolean")
         for value in (self.allowed_user_id, self.guild_id):
             if type(value) is not int or not 0 <= value < 2**63:
                 raise ValueError("Discord IDs must be non-negative integers below 2^63")
@@ -62,8 +68,14 @@ class Config:
     @classmethod
     def from_env(cls):
         enabled = env("OLLAMA_ENABLED", "false").lower()
+        semantic = env("OLLAMA_SEMANTIC_ENABLED", "false").lower()
+        cpu_only = env("OLLAMA_CPU_ONLY", "false").lower()
         if enabled not in {"true", "false"}:
             raise ValueError("OLLAMA_ENABLED must be true or false")
+        if semantic not in {"true", "false"}:
+            raise ValueError("OLLAMA_SEMANTIC_ENABLED must be true or false")
+        if cpu_only not in {"true", "false"}:
+            raise ValueError("OLLAMA_CPU_ONLY must be true or false")
         try:
             return cls(
                 token=env("DISCORD_TOKEN", "", "DISCORD_BOT_TOKEN"),
@@ -75,6 +87,8 @@ class Config:
                 ollama_model=env("OLLAMA_MODEL", "qwen3:0.6b"),
                 ollama_timeout=float(env("OLLAMA_TIMEOUT", "10")),
                 ollama_vision_model=env("OLLAMA_VISION_MODEL", "qwen2.5vl:3b"),
+                ollama_semantic_enabled=semantic == "true",
+                ollama_cpu_only=cpu_only == "true",
             )
         except (ValueError, TypeError):
             raise ValueError("Invalid environment configuration; check .env.example") from None

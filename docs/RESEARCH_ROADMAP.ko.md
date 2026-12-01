@@ -13,12 +13,14 @@
 
 > 이 문서는 보존된 아키텍처 초안과 연구 로드맵의 한국어 번역입니다. 아래의 구성 요소와 체크리스트는 초안 작성 당시의 제안이며, 현재 구현 완료 목록을 뜻하지 않습니다. 현재 MVP의 기능과 검증 결과는 [한국어 README](../README.ko.md)를 참고하세요.
 
-## develop 병합 이후 상태
+## 학술 제출 동결 시점의 상태
 
 - **구현 완료.** Discord, 터미널 채팅, 선택형 Streamlit 대시보드가 목표, 퀴즈, 확인 절차를 공유합니다. 조건을 충족하는 복습 다섯 번 이후 로지스틱 회상 모델을 개인화합니다. [한국어 README](../README.ko.md)
 - **섀도 모드.** LinUCB는 관측한 결과를 기록하고 평가합니다. 발송은 사용자가 활성화한 고정 일정에 따릅니다. 시뮬레이션 결과는 알림 비용에 따라 달라집니다. [밴딧 보고서](../experiments/checkin_bandit/REPORT.md)
 - **오프라인 평가 완료.** 시계열 의사결정 실험은 분리된 시나리오 계열에서 통계, 로지스틱 회귀, LSTM을 비교했습니다. SLAM 파일럿은 학습자를 분리해 GRU, LSTM과 기준선을 평가했습니다. [시계열 의사결정](../experiments/decision_model/results/REPORT.md) · [지식 추적](../experiments/knowledge_tracing/results/REPORT.md)
-- **검증 대기.** Phase 2B의 20개 계열, 60개 미라벨 후보는 독립 검토를 기다리고 있습니다. SS.1에는 TinyLlama 은닉 상태 확인과 단일 뉴런 제거 예제가 있습니다. 체계적인 프로빙과 평가는 남아 있습니다. [Phase 2B](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
+- **DST.1 구현 및 DST.2A 감사.** 규칙 기반 대화 상태 추적이 MVP에 포함되어 있습니다. 기준선과 평가기 검증을 마쳤으며 검토 게이트는 잠정 승인되었습니다. DST.2B와 DST.2C는 학술 제출 이후로 보류합니다. [동결 보고서](PROJECT_FREEZE.md)
+- **부정적 결과.** 학습 라우터는 규칙보다 낮은 성능을 보였고, 기본 비용의 시뮬레이션에서 LinUCB의 보상은 무알림 정책보다 낮았습니다. PM 어댑터의 정확도는 낮았으며 교사 모델과 분해 방식도 자격 기준에 미달했습니다. [연구 요약](RESEARCH_SUMMARY.md)
+- **검증 대기.** 별도의 교사 데이터 Phase 2B 파일럿에 포함된 20개 계열의 미라벨 후보 60개는 독립 검토를 기다리고 있습니다. SS.1은 단일 예제의 시연입니다. [교사 데이터 파일럿](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
 - **계획.** 추가 시퀀스 모델, 증류 또는 크리틱을 검토하기 전에 개발 데이터로 평가 통제를 개선하고 새 평가 계열을 봉인합니다. 아래 v0.2 초안은 당시의 이정표를 보존합니다. [실험 노트북과 절차](../experiments/README.md)
 
 ---

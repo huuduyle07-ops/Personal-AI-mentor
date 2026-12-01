@@ -1,0 +1,37 @@
+{
+  "protocol_sha256": "89ad26e92f5262f7a61398bb78bb934b13e81ffcf2ec56de08e30ac0a25b88c6",
+  "deployment_reference_sha256": "b6283e1c31ee40adcd46812e31cd540b3bd5fb98e57a0b6d408e29cd70ab49d4",
+  "source_prefix_sha256": "7c9b42d7c9a344411db88927eda6fa0dc9955bb79bc725caee6e8e0033eb1481",
+  "source_rows": 2000000,
+  "source_canonical_sha256": "c23f5cf040aaac64d87ca2a1499724143f4aff7b45cce8318416500ba06da252",
+  "holdout": "fresh_relative_to_FC1",
+  "splits": {
+    "train": {
+      "order_targets": 15802,
+      "order_learners": 488,
+      "long_gap_order_targets": 1365,
+      "long_gap_order_learners": 126,
+      "targets": 100318,
+      "learners": 2029,
+      "sha256": "e3026f27a8f6c02aa55c275d19381bcaf311cccebcf5efe8bdab58191b952542"
+    },
+    "validation": {
+      "order_targets": 7404,
+      "order_learners": 222,
+      "long_gap_order_targets": 636,
+      "long_gap_order_learners": 60,
+      "targets": 45681,
+      "learners": 869,
+      "sha256": "7fe14621e9658b5dd382ec76a05094c7a241b506a9e672c85ebc923274c381a1"
+    },
+    "test": {
+      "order_targets": 16561,
+      "order_learners": 550,
+      "long_gap_order_targets": 1418,
+      "long_gap_order_learners": 129,
+      "targets": 112095,
+      "learners": 2664,
+      "sha256": "7b6c079fa519654d04483415fac6cea4cd0c46f9f9e8147bbf4d576b0e8f1ca7"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Experiment notebooks
 
+The [academic research figures](../docs/RESEARCH_FIGURES.ipynb) read committed results and reports for the [publication tables](../docs/RESEARCH_SUMMARY.md). The [freeze manifest](../docs/PROJECT_FREEZE.md) identifies the exact source revision and current verification. DST.2B and DST.2C are on hold until after academic submission.
+
 Open a **Review notebook** below to see the hypothesis, split, metrics, plots, limitations, and links to the original protocol. Run all cells with the repository's `.venv` kernel. Start the kernel from the repository root or the notebook folder.
 
 ```powershell
@@ -19,6 +21,7 @@ Use `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Unix. Open no
 | Personalization | [Population and personalized recall](personalization/review.ipynb) | [Report and CLI](personalization/REPORT.md) · [Runner](personalization/run.py) |
 | Check-in timing | [LinUCB and simulated alternatives](checkin_bandit/review.ipynb) | [Report and CLI](checkin_bandit/REPORT.md) · [Simulator](checkin_bandit/simulator.py) |
 | Conversation | [Model and prompt comparisons](conversation/review.ipynb) | [Evaluator](conversation/evaluate.ipynb) · [Frozen protocol and historical results](conversation/HELDOUT.md) |
+| Dialogue state | [Historical DST.1 comparisons](dialogue_state/comparison.ipynb) | [DST.1 report](dialogue_state/REPORT.md) · [DST.2A audit and review gate](dialogue_state_v2/REVIEW_GATE.md) |
 | Model size | [CPU and GPU accuracy, latency and memory](model_size/review.ipynb) | [Report and resource measurements](model_size/REPORT.md) · [Shell runner](model_size/run.sh) |
 | Notes extraction | [Text parser and vision pilot](notes_extraction/review.ipynb) | [Protocol and CLI](notes_extraction/README.md) · [Python evaluator](notes_extraction/evaluate.py) |
 | PM SFT | [TinyLlama and QLoRA](pm_sft/review.ipynb) | [Dataset, train and evaluation protocol](pm_sft/README.md) · [Benchmark](pm_sft/BENCHMARK.md) |
@@ -28,6 +31,8 @@ Use `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Unix. Open no
 | Semantic specialization | [SS.1 scope and archived-output check](semantic_specialization/review.ipynb) | [Hidden states](semantic_specialization/inspect_model.ipynb) · [SwiGLU intervention](semantic_specialization/interventions.ipynb) · [CUDA setup](semantic_specialization/README.md) |
 
 ## Running the original experiments
+
+The original fit commands are documented for historical reproducibility. During the academic freeze, use the review notebooks and archived reports to inspect the measured results.
 
 Choose the environment described by the topic's protocol. Use one PyTorch build per environment. The CUDA option targets Windows x86-64 and needs a driver compatible with CUDA 13.2.
 

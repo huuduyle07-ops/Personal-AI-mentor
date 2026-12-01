@@ -134,13 +134,17 @@ uv run --extra research python -m experiments.router.run --seed 42 --samples-per
 
 ## 구현 완료 항목, 실험 및 향후 계획
 
+DST.1은 규칙 기반으로 대화 상태를 추적하며 새 일일 목표 변경에 번호가 명시된 승인을 요구합니다. DST.2A는 동결 기준선과 평가 절차를 검증했고 검토 게이트는 잠정 승인되었습니다. DST.2B와 DST.2C는 학술 제출이 끝날 때까지 보류합니다. [학술 제출 동결 보고서](docs/PROJECT_FREEZE.md) · [알려진 한계](docs/KNOWN_LIMITATIONS.md)
+
 MVP에는 목표 기록, 동의 기반 KST 체크인, 일일 리뷰, 목표 조정 승인, 로컬 채팅, 선택형 Streamlit 대시보드가 포함됩니다. 어휘 복습은 로지스틱 회귀로 회상 확률을 예측하며, 조건을 충족하는 복습이 다섯 번 쌓이면 개인화합니다. [회상 모델](experiments/forgetting_curve/REPORT.md) · [개인화](experiments/personalization/REPORT.md)
 
 LinUCB는 추천을 미리 보여주고 섀도 모드에서 관측한 결과로 학습합니다. 실제 메시지는 고정 일정에 따라 발송합니다. 기본 비용 설정의 시뮬레이션에서 LinUCB의 보상은 고정 일정보다 높고 항상 알림을 보내지 않는 정책보다 낮았습니다. [밴딧 보고서](experiments/checkin_bandit/REPORT.md)
 
 오프라인 연구에서는 분리된 시계열 시나리오 계열로 로지스틱 회귀와 LSTM을 비교했고, 학습자별로 분리한 SLAM 파일럿에서 GRU와 LSTM을 평가했습니다. 결과는 각 과제와 데이터 분할에 한정됩니다. 봇의 라우터는 규칙 기반입니다. [시계열 의사결정](experiments/decision_model/results/REPORT.md) · [지식 추적](experiments/knowledge_tracing/results/REPORT.md)
 
-Phase 2B에는 독립적인 사람 검토를 기다리는 20개 시나리오 계열의 미라벨 후보 60개가 있습니다. 현재 훈련에 사용할 수 있는 후보는 없습니다. SS.1에는 TinyLlama 은닉 상태 확인과 단일 뉴런 개입 예제가 있으며, 더 넓은 범위의 프로빙과 평가는 남아 있습니다. [Phase 2B](experiments/dataset_acquisition/README.md) · [SS.1](experiments/semantic_specialization/README.md) · [실험 노트북](experiments/README.md)
+오프라인에서 학습한 라우터는 규칙 기준선보다 낮은 성능을 보였습니다. TinyLlama QLoRA는 JSON 유효성을 높였으나 의미 해석의 정확도는 낮았습니다. 평가한 교사 모델과 분해 방식은 모두 자격 기준에 미달했습니다. [연구 요약](docs/RESEARCH_SUMMARY.md)
+
+별도의 교사 데이터 Phase 2B 파일럿에는 독립 검토를 기다리는 20개 시나리오 계열의 미라벨 후보 60개가 있습니다. 훈련에 사용할 수 있는 후보는 아직 없습니다. SS.1에는 보존된 단일 예제만 있으며 체계적인 평가는 향후 과제입니다. [교사 데이터 파일럿](experiments/dataset_acquisition/README.md) · [SS.1](experiments/semantic_specialization/README.md)
 
 후속 연구는 데이터 검토와 새로운 봉인 시계열 평가부터 진행합니다. 기준선과 검증 목표가 뒷받침될 때 Tiny Mamba, 지식 증류, 크리틱을 검토합니다. 현재 `DEFER`는 사용자가 직접 작업을 미루도록 제안합니다.
 

@@ -11,13 +11,15 @@
 **Initial Experiment:** 7 days  
 **Development Strategy:** Python Prototype → Model Research → Rust Runtime
 
-## Status after the develop merge
+## Academic freeze status
 
 - **Implemented.** The Discord and terminal MVP and optional Streamlit dashboard share the goal, quiz, and confirmation workflows. Vocabulary recall uses logistic regression, with personalization after five eligible reviews. [Application README](../README.md)
 - **Shadow mode.** LinUCB records and scores observations while the opted-in schedule continues to control check-in delivery. Its simulated performance depends on the cost assigned to nudges. [Check-in report](../experiments/checkin_bandit/REPORT.md)
 - **Measured offline.** The temporal decision benchmark compares statistics, logistic regression and LSTM on disjoint mechanism families. The SLAM pilot compares statistical, logistic, GRU, LSTM and MLP models on disjoint learners. [Temporal decision](../experiments/decision_model/results/REPORT.md) · [Knowledge tracing](../experiments/knowledge_tracing/results/REPORT.md)
-- **Pending validation.** Phase 2B awaits independent annotation of 60 unlabeled candidates across 20 scenario families. SS.1 has TinyLlama hidden-state inspection and a single-neuron ablation demo. Systematic probing and evaluation remain open. [Phase 2B](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
-- **Planned.** Fresh sealed temporal families and development-only fixes to the recorded benchmark controls precede any decision on additional sequence models, distillation or critics. The historical v0.2 proposal below keeps the original milestones. [Research notebooks and protocols](../experiments/README.md)
+- **DST.1 implemented and DST.2A audited.** The deterministic dialogue state machine is in the MVP. The frozen baseline and scorer controls were verified. The review gate is provisionally accepted. DST.2B and DST.2C are on hold until after academic submission. [Freeze report](PROJECT_FREEZE.md)
+- **Negative results.** The learned router did worse than rules and LinUCB did worse than silence at the primary simulated cost. The PM adapter had low exact extraction, and no teacher or decomposition qualified. [Research summary](RESEARCH_SUMMARY.md)
+- **Pending validation.** The separate teacher-data Phase 2B pilot awaits independent annotation of 60 unlabeled candidates across 20 scenario families. SS.1 contains an archived single-example demonstration. [Teacher-data pilot](../experiments/dataset_acquisition/README.md) · [SS.1](../experiments/semantic_specialization/README.md)
+- **Planned.** Additional sequence models, on-policy distillation, GRPO, critics, ExoSelf, iOS ingestion and Rust remain proposals. The v0.2 architecture and checklist below preserve the original milestones. [Research notebooks and protocols](../experiments/README.md)
 
 ---
 

@@ -134,13 +134,17 @@ Mặc định chia 240/80/160 mẫu từ các nhóm mẫu kịch bản không gi
 
 ## Đã hoàn thành, thử nghiệm và kế hoạch tiếp theo
 
+DST.1 theo dõi trạng thái hội thoại bằng quy tắc và yêu cầu phê duyệt có số cho luồng đổi mục tiêu ngày mới. DST.2A đã kiểm tra đường cơ sở đóng băng và bộ chấm điểm. Mốc rà soát được chấp nhận tạm thời. DST.2B và DST.2C tạm dừng đến sau khi nộp bài. [Báo cáo đóng băng](docs/PROJECT_FREEZE.md) · [Giới hạn đã biết](docs/KNOWN_LIMITATIONS.md)
+
 MVP đã có theo dõi mục tiêu, check-in KST tự nguyện, tổng kết, phê duyệt điều chỉnh, chat cục bộ và dashboard Streamlit tùy chọn. Quiz từ vựng dùng hồi quy logistic để ước lượng khả năng nhớ và cá nhân hóa sau năm lượt ôn đủ điều kiện. [Recall](experiments/forgetting_curve/REPORT.md) · [Cá nhân hóa](experiments/personalization/REPORT.md)
 
 LinUCB hiển thị đề xuất và học từ kết quả quan sát trong shadow mode. Bộ lập lịch cố định vẫn quyết định lúc gửi. Trong kịch bản mô phỏng chính, LinUCB có phần thưởng cao hơn lịch cố định và thấp hơn chính sách luôn giữ im lặng. [Báo cáo bandit](experiments/checkin_bandit/REPORT.md)
 
 Nghiên cứu ngoại tuyến đã so sánh hồi quy logistic và LSTM trên các nhóm cơ chế theo thời gian, cùng GRU và LSTM trên tập SLAM chia theo người học. Kết quả gắn với từng bài toán và cách chia tập. Bot tiếp tục định tuyến theo quy tắc. [Mô hình quyết định](experiments/decision_model/results/REPORT.md) · [Knowledge tracing](experiments/knowledge_tracing/results/REPORT.md)
 
-Phase 2B có 60 mẫu chưa gán nhãn thuộc 20 nhóm kịch bản, đang chờ người đánh giá độc lập. Chưa có mẫu sẵn sàng huấn luyện. SS.1 có notebook kiểm tra trạng thái ẩn TinyLlama và một minh họa can thiệp một neuron. Thăm dò và đánh giá rộng hơn còn chờ thực hiện. [Phase 2B](experiments/dataset_acquisition/README.md) · [SS.1](experiments/semantic_specialization/README.md) · [Notebook nghiên cứu](experiments/README.md)
+Router học ngoại tuyến có kết quả thấp hơn đường cơ sở theo quy tắc. TinyLlama QLoRA tăng tỷ lệ JSON hợp lệ, nhưng độ chính xác về ngữ nghĩa vẫn thấp. Các mô hình giáo viên và phương án phân rã đều không đạt tiêu chí. [Tóm tắt nghiên cứu](docs/RESEARCH_SUMMARY.md)
+
+Pilot thu thập dữ liệu cho giáo viên ở Phase 2B là một nhánh riêng. Pilot có 60 mẫu chưa gán nhãn trong 20 nhóm kịch bản, đang chờ đánh giá độc lập. Chưa có mẫu sẵn sàng huấn luyện. SS.1 lưu một minh họa đã thực hiện và chưa có đánh giá hệ thống. [Pilot dữ liệu](experiments/dataset_acquisition/README.md) · [SS.1](experiments/semantic_specialization/README.md)
 
 Các bước tiếp theo gồm rà soát dữ liệu, xây dựng tập đánh giá theo thời gian mới có niêm phong và chỉ thử Tiny Mamba, distillation hoặc critic khi các đường cơ sở và mục tiêu đánh giá đủ rõ. Hiện `DEFER` đề nghị người dùng hoãn tác vụ thủ công.
 

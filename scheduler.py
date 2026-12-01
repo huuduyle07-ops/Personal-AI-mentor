@@ -128,10 +128,15 @@ class CheckinScheduler:
             return db.execute("SELECT * FROM checkin_settings WHERE user_id=? AND enabled=1 AND paused=0",
                               (self.allowed_user_id,)).fetchall()
 
-    def _message(self, user_id, day, slot):
+    def _message(self, user_id, day, slot, current_day):
         if slot == "evening":
-            return ("Evening review (KST)\n" + daily_review(self.store.summary(user_id, day))
-                    + "\nHow did today go? You can reply here with your total or ask for a smaller target.")
+            review = daily_review(self.store.summary(user_id, day))
+            if day == current_day:
+                followup = ("How did your study go? You can reply with your total or ask for a smaller target "
+                            "for the current KST day.")
+            else:
+                followup = "Daily study reports and target changes apply to the current KST day."
+            return f"Evening review for {day} (KST)\n{review}\n{followup}"
         return ("How is studying going today? Tell me your total so far, for example "
                 "“today's total is 20 minutes”. If something got in the way, you can tell me that too.")
 
@@ -145,6 +150,7 @@ class CheckinScheduler:
     async def tick(self, now=None):
         # SQLite work runs in worker threads so a locked database never stalls the event loop.
         now = self._now(now)
+        current_day = now.date().isoformat()
         await asyncio.to_thread(self._recover, now)
         for setting in await asyncio.to_thread(self._active_settings):
             for slot in sorted(("midday", "evening"), key=lambda key: setting[key]):
@@ -157,7 +163,7 @@ class CheckinScheduler:
                     continue
                 code, retry_at = None, None
                 try:
-                    message = await asyncio.to_thread(self._message, user_id, day, slot)
+                    message = await asyncio.to_thread(self._message, user_id, day, slot, current_day)
                     await asyncio.wait_for(self.send(user_id, message), timeout=20)
                     status = "delivered"
                 except DeliveryError as exc:

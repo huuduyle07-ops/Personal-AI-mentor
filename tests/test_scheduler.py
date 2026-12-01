@@ -22,7 +22,8 @@ def test_restart_dedup_evening_and_authorization(store):
     asyncio.run(restart.tick(NOON + timedelta(minutes=1)))
     assert send.await_count == 1
     asyncio.run(restart.tick(NOON.replace(hour=21)))
-    assert send.await_count == 2 and "Evening review" in send.call_args.args[1]
+    assert send.await_count == 2
+    assert send.call_args.args[1].startswith("Evening review for 2026-11-22 (KST)\n")
     with pytest.raises(PermissionError):
         restart.configure(999, now=START)
 
@@ -113,9 +114,21 @@ def test_invalid_schedule(store, value):
 def test_late_evening_slot_catches_up_after_midnight(store):
     send = AsyncMock()
     scheduler = CheckinScheduler(store, USER, send)
-    scheduler.configure(USER, evening="23:30", now=START)
-    asyncio.run(scheduler.tick(datetime(2026, 11, 23, 0, 30, tzinfo=KST)))
-    assert send.await_count == 1 and "Evening review" in send.call_args.args[1]
-    assert scheduler.status(USER)["deliveries"][0]["day"] == "2026-11-22"
-    asyncio.run(scheduler.tick(datetime(2026, 11, 23, 5, 31, tzinfo=KST)))  # window closed, no duplicate
+    scheduler.configure(USER, now=datetime(2026, 12, 1, 11, tzinfo=KST))
+    store.set_goal(USER, "Korean", 90, "2026-12-01")
+    store.set_goal(USER, "Korean", 120, "2026-12-02")
+    restart = CheckinScheduler(GoalStore(store.path), USER, send)
+    after_midnight = datetime(2026, 12, 2, 0, 38, tzinfo=KST)
+    asyncio.run(restart.tick(after_midnight.astimezone(timezone.utc)))
+    assert send.await_count == 1
+    recipient, message = send.call_args.args
+    assert recipient == USER
+    assert message.startswith("Evening review for 2026-12-01 (KST)\n")
+    assert "Reported: not reported / 90 min" in message
+    assert "Daily study reports and target changes apply to the current KST day." in message
+    assert "How did today go?" not in message
+    assert restart.status(USER)["deliveries"] == [
+        {"day": "2026-12-01", "slot": "evening", "status": "delivered", "attempts": 1, "error_code": None},
+    ]
+    asyncio.run(restart.tick(after_midnight + timedelta(minutes=1)))
     assert send.await_count == 1
